@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+desktop.ini
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+System Volume Information/
+Thumbs.db
