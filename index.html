@@ -44,11 +44,6 @@
     }
     </script>
     
-    <!-- Preload kritischer Ressourcen -->
-    <link rel="preload" as="style" href="style.css" />
-    <link rel="preload" as="image" href="public/img/Chaelin1.jpg" />
-    <link rel="preload" as="image" href="public/img/Birchler-Steiner 1.jpg" />
-    
     <link rel="stylesheet" href="style.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -81,11 +76,8 @@
     <header class="header">
       <nav class="navbar">
         <a href="index.html#home-section" class="nav-logo">
-          <picture>
-            <source srcset="public/img/Chaelin1.webp" type="image/webp" />
-            <img src="public/img/Chaelin1.jpg" alt="Chäli Ofendesign Logo" class="nav-logo-img" fetchpriority="high" />
-          </picture>
-        </a>
+          <img src="public/img/Chaelin1.jpg" alt="Chäli Ofendesign Logo" class="nav-logo-img"
+        loading="lazy" /></a>
         <ul class="nav-menu">
           <li class="nav-item">
             <a href="#products-section" class="nav-link">Produkte</a>
@@ -141,10 +133,7 @@
           </button>
         </a>
       </div>
-      <picture class="home-image">
-        <source srcset="public/img/Birchler-Steiner 1.webp" type="image/webp" />
-        <img src="public/img/Birchler-Steiner 1.jpg" alt="Chäli Ofendesign - Ofen Referenzprojekt" fetchpriority="high" />
-      </picture>
+      <img src="public/img/Birchler-Steiner 1.jpg" alt="Chäli Ofendesign - Ofen Referenzprojekt" class="home-image" loading="lazy" />
     </section>
     <section id="products-section" class="products-section container">
       <div class="products-content">
@@ -163,10 +152,12 @@
         <div class="products dark-section">
           <h3>Speicheröfen / Kachelöfen</h3>
           <div class="divider"></div>
-          <picture>
-            <source srcset="public/img/products/Speicherofen/IMG-20250225-WA0011.webp" type="image/webp" />
-            <img src="public/img/products/Speicherofen/IMG-20250225-WA0011.jpg" alt="Speicherofen von Chäli Ofendesign" class="gallery-image" loading="lazy" />
-          </picture>
+          <img
+            src="public/img/products/Speicherofen/IMG-20250225-WA0011.jpg"
+            alt="Speicherofen von Chäli Ofendesign"
+            class="gallery-image"
+            loading="lazy"
+          />
           <a href="speicheröfenKachelöfen.html">
             <button class="button1">
               Mehr erfahren
@@ -177,10 +168,7 @@
         <div class="products light-section">
           <h3>Cheminée</h3>
           <div class="divider"></div>
-          <picture>
-            <source srcset="public/img/products/Cheminée/Bergholz.webp" type="image/webp" />
-            <img src="public/img/products/Cheminée/Bergholz.jpg" alt="Cheminée von Chäli Ofendesign" class="gallery-image" loading="lazy" />
-          </picture>
+          <img src="public/img/products/Cheminée/Bergholz.jpg" alt="Cheminée von Chäli Ofendesign" class="gallery-image" loading="lazy" />
           <a href="cheminée.html">
             <button class="button1">
               Mehr erfahren
@@ -191,10 +179,12 @@
         <div class="products dark-section">
           <h3>Kleinspeicheröfen</h3>
           <div class="divider"></div>
-          <picture>
-            <source srcset="public/img/products/Kleinspeicherofen/20231027_164326.webp" type="image/webp" />
-            <img src="public/img/products/Kleinspeicherofen/20231027_164326.jpg" alt="Kleinspeicherofen von Chäli Ofendesign" class="gallery-image" loading="lazy" />
-          </picture>
+          <img
+            src="public/img/products/Kleinspeicherofen/20231027_164326.jpg"
+            alt="Kleinspeicherofen von Chäli Ofendesign"
+            class="gallery-image"
+            loading="lazy"
+          />
           <a href="kleinspeicherofen.html">
             <button class="button1">
               Mehr erfahren
@@ -205,10 +195,12 @@
         <div class="products light-section">
           <h3>Backöfen / Feuerstellen</h3>
           <div class="divider"></div>
-          <picture>
-            <source srcset="public/img/products/Backofen Feuerstelle/20181219_103521.webp" type="image/webp" />
-            <img src="public/img/products/Backofen Feuerstelle/20181219_103521.jpg" alt="Backofen und Feuerstelle von Chäli Ofendesign" class="gallery-image" loading="lazy" />
-          </picture>
+          <img
+            src="public/img/products/Backofen Feuerstelle/20181219_103521.jpg"
+            alt="Backofen und Feuerstelle von Chäli Ofendesign"
+            class="gallery-image"
+            loading="lazy"
+          />
           <a href="backofen-feuerstelle.html">
             <button class="button1">
               Mehr erfahren
@@ -219,10 +211,12 @@
         <div class="products dark-section">
           <h3>Kochherd / Speicherherd</h3>
           <div class="divider"></div>
-          <picture>
-            <source srcset="public/img/products/Holzkochherd  Speicherherd/20230727_132004.webp" type="image/webp" />
-            <img src="public/img/products/Holzkochherd  Speicherherd/20230727_132004.jpg" alt="Kochherd und Speicherherd von Chäli Ofendesign" class="gallery-image" loading="lazy" />
-          </picture>
+          <img
+            src="public/img/products/Holzkochherd  Speicherherd/20230727_132004.jpg"
+            alt="Kochherd und Speicherherd von Chäli Ofendesign"
+            class="gallery-image"
+            loading="lazy"
+          />
           <a href="kochherd-speicherherd.html">
             <button class="button1">
               Mehr erfahren
@@ -255,10 +249,7 @@
         </p>
         <div class="divider"></div>
       </div>
-      <picture>
-        <source srcset="public/img/Image.webp" type="image/webp" />
-        <img src="public/img/Image.jpeg" alt="Nächfeld - Gründer und Hafner von Chäli Ofendesign" loading="lazy" />
-      </picture>
+      <img src="public/img/Image.jpeg" alt="Nächfeld - Gründer und Hafner von Chäli Ofendesign" loading="lazy" />
     </section>
     <section
       id="contact-section"
