@@ -1,0 +1,10 @@
+# robots.txt für Chäli Ofendesign
+# Erlaubt allen Bots, die Website zu crawlen
+User-agent: *
+Allow: /
+
+# Sitemap Location
+Sitemap: https://chali-ofendesign.ch/sitemap.xml
+
+# Crawl delays (optional - für Ressourcenschonung)
+Crawl-delay: 1
