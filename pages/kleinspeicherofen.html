@@ -48,14 +48,17 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
     />
+    <link rel="canonical" href="https://chali-ofendesign.ch/pages/kleinspeicherofen.html" />
   </head>
   <body>
+    <!-- Skip Link für Keyboard Navigation und Screen Reader -->
+    <a href="../index.html#home-section" class="skip-link">Zur Startseite</a>
     <!-- Loading Bar -->
     <div class="loading-bar" id="loadingBar"></div>
 
     <!-- Lightbox Modal -->
-    <div class="lightbox-modal" id="lightboxModal">
-      <span class="lightbox-close">&times;</span>
+    <div class="lightbox-modal" id="lightboxModal"role="dialog" aria-labelledby="lightbox-title" aria-modal="true">
+      <button class="lightbox-close" aria-label="Galerie schließen">&times;</button>
       <img class="lightbox-image" id="lightboxImage" alt="Vergrößertes Bild" />
       <div class="lightbox-nav">
         <button class="lightbox-prev" id="lightboxPrev">&#10094;</button>
@@ -76,16 +79,16 @@
             <a href="../index.html#about-section" class="nav-link">Über Mich</a>
           </li>
           <li class="nav-item">
-            <a href="../index.html#projects-section" class="nav-link">Projekte</a>
+            <a href="../index.html#products-section" class="nav-link">Projekte</a>
           </li>
           <li class="nav-item">
-            <a href="../index.html#galerie-section" class="nav-link">Galerie</a>
+            <a href="../index.html#products-section" class="nav-link">Galerie</a>
           </li>
           <li class="nav-item nav-mobile-only">
             <a href="../index.html#contact-section" class="nav-link"
               ><button class="button1">
                 Kontakt
-                <span class="material-symbols-outlined"> arrow_outward </span>
+                <span class="material-symbols-outlined"> arrow_outward </button>
               </button></a
             >
           </li>
@@ -95,14 +98,14 @@
             ><button class="button1">
               Kontakt<span class="material-symbols-outlined">
                 arrow_outward
-              </span>
+              </button>
             </button></a
           >
         </div>
         <div class="hamburger">
-          <span class="bar"></span>
-          <span class="bar"></span>
-          <span class="bar"></span>
+          <span class="bar"></button>
+          <span class="bar"></button>
+          <span class="bar"></button>
         </div>
       </nav>
     </header>
