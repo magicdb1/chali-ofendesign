@@ -14,6 +14,33 @@ li {
   list-style: none;
 }
 
+h1 {
+  font-size: 5.5rem;
+  color: var(--textColor);
+  margin-bottom: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 2.5rem;
+  color: var(--textColor);
+  margin-bottom: 2rem;
+  font-weight: 600;
+}
+
+.impressum-content h2,
+.datenschutz-content h2 {
+  margin-top: 8rem;
+}
+
+h3 {
+  font-size: 2.2rem;
+  color: var(--textColor);
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
 a {
   text-decoration: none;
 }
@@ -34,6 +61,23 @@ a {
   --lightBrownColor: #6f4e37;
   --darkBrownColor: #653b10;
   --secondary--color-1: #2d241c;
+
+  /* Spacing Scale */
+  --spacing-xs: 1rem;
+  --spacing-sm: 1.5rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 3rem;
+  --spacing-xl: 5rem;
+  --spacing-2xl: 6rem;
+  --spacing-3xl: 8rem;
+  --spacing-4xl: 10rem;
+
+  /* Typography Scale */
+  --font-h1: 7rem;
+  --font-h2: 3.5rem;
+  --font-h3: 3rem;
+  --font-body: 2.2rem;
+  --font-small: 1.8rem;
 }
 
 .navbar {
@@ -189,11 +233,14 @@ a {
 .kochherd-speicherherd-content p {
   color: var(--whiteColor);
   text-align: left;
-  max-width: 50rem;
+  max-width: 40rem;
   font-size: 2rem;
   margin: 0 auto;
   line-height: 1.6;
-  padding: 0 1rem;
+  padding: 0;
+}
+.kleinspeicherofen-section p {
+  margin-top: 4rem;
 }
 .kleinspeicherofen-section,
 .speicheröfen-kachelöfen-content,
@@ -205,7 +252,6 @@ a {
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 6rem;
 }
 
 h2 {
@@ -251,4 +297,331 @@ h2 {
 
 .kleinspeicherofen-section h2 {
   margin-bottom: 3.5rem;
+}
+
+.divider {
+  display: block;
+  width: 100%;
+  max-width: 40rem;
+  height: 1px;
+  background-color: rgba(0, 0, 0, 0.4);
+  margin: 3rem auto;
+}
+
+.light-section .divider {
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+.dark-section .divider {
+  background-color: rgba(255, 255, 255, 0.4);
+}
+
+.gallery-section .divider {
+  margin: 3rem auto;
+}
+
+.footer {
+  background-color: #f5f5f5;
+  padding: var(--spacing-lg) var(--spacing-sm);
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  margin-left: 5rem;
+}
+
+.footer-main {
+  width: 100%;
+}
+
+.footer-main .container {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-divider {
+  width: 100%;
+  max-width: 40rem;
+  height: 2px;
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+.footer-grid {
+  width: 100%;
+  max-width: 40rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  align-items: flex-start;
+  padding-top: var(--spacing-xl);
+  padding-bottom: var(--spacing-xl);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.3);
+}
+
+.footer-column:last-child {
+  padding-bottom: var(--spacing-xl);
+  border-bottom: none;
+}
+
+.footer-company {
+  width: 100%;
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.3);
+  margin-bottom: var(--spacing-md);
+}
+
+.footer-company h3 {
+  font-size: 4rem;
+  color: #282828;
+  margin-bottom: var(--spacing-md);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.footer-company-desc {
+  font-size: 2.2rem;
+  color: #555555;
+  margin: 0;
+  margin-bottom: var(--spacing-md);
+  line-height: 1.6;
+  font-weight: 400;
+  max-width: 40rem;
+}
+
+.footer-contact-quick {
+  display: none;
+}
+
+.footer-column h4 {
+  font-size: 2rem;
+  color: #282828;
+  margin-bottom: var(--spacing-md);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  font-size: 1.6rem;
+  letter-spacing: 0.05em;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.footer-column li {
+  font-size: 1.8rem;
+  color: #555555;
+}
+
+.footer-column a {
+  color: #555555;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.footer-column a:hover {
+  color: var(--orangeColor);
+}
+
+.footer-bottom {
+  width: 100%;
+  padding-top: var(--spacing-md);
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  text-align: left;
+}
+
+.footer-bottom p {
+  font-size: 1.6rem;
+  color: #777777;
+  margin: 0;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.footer-column h4 {
+  font-size: 2.4rem;
+}
+
+.footer-column li {
+  font-size: 2.1rem;
+}
+
+.footer-column a {
+  font-size: 2.1rem;
+}
+
+/* Contact Section */
+.contact-section,
+.überMich-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2rem;
+}
+
+.überMich-section img {
+  width: 100%;
+  height: auto;
+}
+
+.contact-content {
+  margin-top: 17rem;
+  padding: 0 2rem;
+}
+
+.contact-section h2 {
+  margin-bottom: 4rem;
+  font-size: 4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.contact-content ul {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2.5rem;
+  margin-bottom: 5rem;
+  margin-top: 3rem;
+  width: 100%;
+  max-width: 600px;
+}
+
+.contact-content li {
+  font-size: 2.5rem;
+  color: var(--whiteBackground);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1.5rem;
+  border-radius: 1rem;
+  transition: all 0.3s ease;
+  padding: 2rem 2.5rem;
+  background-color: rgba(255, 255, 255, 0.03);
+  width: 100%;
+}
+
+.contact-content li:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: translateX(12px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.contact-content li svg {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  flex-shrink: 0;
+}
+
+.contact-content li a {
+  text-decoration: none;
+  color: var(--whiteBackground);
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.contact-content li a:hover {
+  opacity: 1;
+  color: var(--whiteColor);
+}
+
+.contact-content li .material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  font-size: 2rem;
+  display: inline-block;
+  line-height: 1;
+  text-transform: none;
+  letter-spacing: normal;
+  word-wrap: normal;
+  white-space: nowrap;
+  direction: ltr;
+}
+
+iframe {
+  margin-top: 7rem;
+  width: 100%;
+  height: 400px;
+  border: none;
+  border-radius: 1rem;
+  margin-bottom: 14rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Dark Section Styles */
+.light-section {
+  background-color: var(--whiteBackground);
+  color: var(--textColor);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 0.8rem;
+}
+
+.impressum-section,
+.datenschutz-section {
+  padding-top: 10rem;
+}
+
+.dark-section h1,
+.dark-section h2,
+.dark-section h3,
+.dark-section p {
+  color: var(--whiteColor);
+}
+
+.dark-section {
+  background-color: var(--secondary--color-1);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.dark-section .button1 {
+  background-color: transparent;
+  color: var(--whiteColor);
+  border: 2px solid var(--whiteColor);
+}
+
+.dark-section .button1:hover {
+  background-color: var(--whiteColor);
+  color: var(--secondary--color-1);
+  opacity: 1;
+}
+
+.light-section .button1 {
+  background-color: transparent;
+  color: var(--secondary--color-1);
+  border: 2px solid var(--secondary--color-1);
+}
+
+.light-section .button1:hover {
+  background-color: var(--secondary--color-1);
+  color: var(--whiteBackground);
+  opacity: 1;
+}
+
+.light-section .divider {
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+.dark-section .divider {
+  background-color: rgba(255, 255, 255, 0.3);
 }
