@@ -18,10 +18,23 @@
     />
   </head>
   <body>
+    <!-- Loading Bar -->
+    <div class="loading-bar" id="loadingBar"></div>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox-modal" id="lightboxModal">
+      <span class="lightbox-close">&times;</span>
+      <img class="lightbox-image" id="lightboxImage" alt="Vergrößertes Bild" />
+      <div class="lightbox-nav">
+        <button class="lightbox-prev" id="lightboxPrev">&#10094;</button>
+        <button class="lightbox-next" id="lightboxNext">&#10095;</button>
+      </div>
+    </div>
+
     <header class="header">
       <nav class="navbar">
         <a href="index.html#home-section" class="nav-logo">
-          <img src="public/img/Chaelin1.jpg" alt="Logo" style="width: 50px" />
+          <img src="public/img/Chaelin1.jpg" alt="Logo" style="width: 50px" loading="lazy" />
         </a>
         <ul class="nav-menu">
           <li class="nav-item">
@@ -84,24 +97,29 @@
         <img
           src="public/img/products/Kleinspeicherofen/20230516_155543.jpg"
           alt="Kleinspeicherofen 20230516_155543"
-        />
-        <img
+          class="gallery-image"
+          loading="lazy"
+        /><img
           src="public/img/products/Kleinspeicherofen/20231027_164326.jpg"
           alt="Kleinspeicherofen 20231027_164326"
-        />
-        <img
+          class="gallery-image"
+          loading="lazy"
+        /><img
           src="public/img/products/Kleinspeicherofen/20240323_175220.jpg"
           alt="Kleinspeicherofen 20240323_175220"
-        />
-        <img
+          class="gallery-image"
+          loading="lazy"
+        /><img
           src="public/img/products/Kleinspeicherofen/20240508_140114.jpg"
           alt="Kleinspeicherofen 20240508_140114"
-        />
-        <img
+          class="gallery-image"
+          loading="lazy"
+        /><img
           src="public/img/products/Kleinspeicherofen/20251217_163602.jpg"
           alt="Kleinspeicherofen 20251217_163602"
-        />
-      </div>
+          class="gallery-image"
+          loading="lazy"
+        /></div>
     </section>
 
     <section id="contact-section" class="contact-section container dark-section">
