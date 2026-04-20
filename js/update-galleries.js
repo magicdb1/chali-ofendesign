@@ -32,7 +32,7 @@ productPages.forEach(page => {
   
   // Speichere die Datei
   fs.writeFileSync(filePath, content, 'utf8');
-  console.log(`✅ Updated: ${page}`);
+  console.log(` Updated: ${page}`);
 });
 
-console.log('\n🎉 Alle Produktseiten aktualisiert!');
+console.log('\n Alle Produktseiten aktualisiert!');

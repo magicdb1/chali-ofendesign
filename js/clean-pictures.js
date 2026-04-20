@@ -25,8 +25,6 @@ htmlFiles.forEach((file) => {
   let content = fs.readFileSync(filePath, "utf8");
   const originalContent = content;
 
-  // Entferne alle <picture>...<img>...</picture> Strukturen
-  // Behalte nur den <img> Tag
   content = content.replace(
     /<picture>\s*<source\s+srcset="[^"]*\.webp"[^>]*>\s*<img([^>]*?)\/?\s*>\s*<\/picture>/gi,
     (match) => {

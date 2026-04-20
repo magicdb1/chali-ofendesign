@@ -40,7 +40,7 @@ htmlFiles.forEach((file) => {
 
   if (count > 0) {
     fs.writeFileSync(filePath, content, "utf8");
-    console.log(`✅ ${file}: ${count} Bilder mit lazy loading aktualisiert`);
+    console.log(` ${file}: ${count} Bilder mit lazy loading aktualisiert`);
   } else {
     console.log(`✓ ${file}: Bereits komplett`);
   }
