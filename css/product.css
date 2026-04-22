@@ -849,6 +849,7 @@ iframe {
   .kochherd-speicherherd-content {
     max-width: 600px;
     width: 100%;
+    margin: 0 auto;
   }
 
   .speicheröfen-kachelöfen-section h2,
@@ -914,9 +915,8 @@ iframe {
   .kleinspeicherofen-section,
   .backofen-feuerstelle-section,
   .kochherd-speicherherd-section {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: clamp(3rem, 5vw, 5rem);
+    display: flex;
+    flex-direction: column;
     align-items: center;
     padding-top: clamp(3.5rem, 8vw, 5.5rem);
     padding-bottom: clamp(3.5rem, 8vw, 5.5rem);
@@ -948,7 +948,7 @@ iframe {
   .backofen-feuerstelle-content,
   .kochherd-speicherherd-content {
     text-align: left;
-    max-width: 100%;
+    max-width: 600px;
   }
 
   .speicheröfen-kachelöfen-section p,
@@ -1005,7 +1005,7 @@ iframe {
   }
 
   .gallery-section h2 {
-    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
     margin-bottom: clamp(2rem, 3vw, 3rem);
   }
 
