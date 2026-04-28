@@ -269,6 +269,58 @@ a {
 .kleinspeicherofen-section p {
   margin-top: 1.6rem;
 }
+
+.kleinspeicherofen-section li {
+  text-align: left;
+  width: 100%;
+  max-width: 16rem;
+  margin: 0 auto;
+}
+
+.kleinspeicherofen-content {
+  width: 100%;
+  max-width: 16rem;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.kleinspeicherofen-content h2 {
+  text-align: center;
+}
+
+.kleinspeicherofen-data {
+  width: 100%;
+  max-width: 16rem;
+  margin: 1.6rem auto 0;
+}
+
+.kleinspeicherofen-data h3 {
+  color: var(--whiteColor);
+  text-align: left;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.kleinspeicherofen-data ul {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.kleinspeicherofen-data li {
+  color: var(--whiteColor);
+  text-align: left;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
 .kleinspeicherofen-section,
 .speicheröfen-kachelöfen-content,
 .cheminée-content,
@@ -966,6 +1018,27 @@ iframe {
     max-width: 600px;
     width: 100%;
     margin-top: 0;
+  }
+
+  .kleinspeicherofen-section li {
+    max-width: 600px;
+  }
+
+  .kleinspeicherofen-content {
+    max-width: 600px;
+  }
+
+  .kleinspeicherofen-data {
+    max-width: 600px;
+  }
+
+  .kleinspeicherofen-data h3 {
+    font-size: clamp(1.1rem, 1.3vw, 1.3rem);
+  }
+
+  .kleinspeicherofen-data li {
+    font-size: clamp(0.98rem, 1.1vw, 1.1rem);
+    line-height: 1.9;
   }
 
   /* Product Image */

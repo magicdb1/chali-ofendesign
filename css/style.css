@@ -422,6 +422,53 @@ p {
   text-align: left;
 }
 
+.beratung-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.beratung-content {
+  width: 100%;
+  max-width: 36rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: left;
+  gap: 0.8rem;
+  margin-top: 6.8rem;
+}
+
+.beratung-content h2 {
+  text-align: center;
+}
+
+.beratung-content p {
+  width: 100%;
+  margin: 0;
+  line-height: 1.75;
+}
+
+.beratung-gallery {
+  width: 100%;
+  max-width: 36rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.beratung-gallery img {
+  width: 100%;
+  max-width: 75%;
+  margin: 0 auto;
+  height: auto;
+  aspect-ratio: auto;
+  border-radius: 0.6rem;
+  object-fit: initial;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
 .überMich-section img {
   width: 100%;
   height: auto;
@@ -1176,6 +1223,7 @@ html {
   /* Section Padding */
   .home-section,
   .products-section,
+  .beratung-section,
   .überMich-section,
   .gallery-section,
   .light-section,
@@ -1332,6 +1380,27 @@ html {
   /* Gallery Section */
   .gallery {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .beratung-section {
+    gap: clamp(1.5rem, 3vw, 2rem);
+  }
+
+  .beratung-content {
+    max-width: 42rem;
+  }
+
+  .beratung-gallery {
+    max-width: 42rem;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .beratung-gallery img {
+    max-width: 100%;
+  }
+
+  .beratung-gallery img:last-child {
+    grid-column: 1 / -1;
   }
 
   .gallery img {
@@ -1690,6 +1759,55 @@ html {
   .überMich-content p {
     text-align: left;
     line-height: 1.9;
+  }
+
+  .beratung-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(2rem, 4vw, 3rem);
+  }
+
+  .beratung-section.container {
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: calc(50% - 50vw);
+    padding-left: var(--spacing-container-h);
+    padding-right: var(--spacing-container-h);
+  }
+
+  .beratung-content {
+    width: 100%;
+    max-width: 42rem;
+    align-items: flex-start;
+  }
+
+  .beratung-content h2 {
+    text-align: center;
+    width: 100%;
+  }
+
+  .beratung-gallery {
+    width: 100%;
+    max-width: 72rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .beratung-gallery img {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    height: clamp(190px, 18vw, 260px);
+    object-fit: cover;
+  }
+
+  .beratung-gallery img:nth-child(2) {
+    object-position: center 72%;
+  }
+
+  .beratung-gallery img:last-child {
+    grid-column: auto;
   }
 
   .footer-grid {
