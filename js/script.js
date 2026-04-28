@@ -27,11 +27,14 @@ function closeMenu() {
 window.addEventListener("load", () => {
   const loadingBar = document.getElementById("loadingBar");
   if (loadingBar) {
-    loadingBar.style.animation = "loadingBarAnimation 2s ease-in-out forwards";
-    setTimeout(() => {
+    loadingBar.style.width = "100%";
+    loadingBar.style.transition = "width 0.25s ease, opacity 0.2s ease";
+    requestAnimationFrame(() => {
       loadingBar.style.opacity = "0";
-      loadingBar.style.transition = "opacity 0.5s ease";
-    }, 2000);
+    });
+    setTimeout(() => {
+      loadingBar.remove();
+    }, 220);
   }
 });
 
@@ -116,45 +119,47 @@ document.addEventListener("DOMContentLoaded", initGallery);
 
 // ===== SCROLL ANIMATIONEN =====
 
-// Intersection Observer für Scroll-basierte Animationen
-const observerOptions = {
-  threshold: 0.1,
-  rootMargin: "0px 0px -100px 0px",
-};
+const disableScrollReveal = document.body.classList.contains("no-scroll-reveal");
 
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.style.animation = getAnimationForElement(entry.target);
-      observer.unobserve(entry.target);
+if (!disableScrollReveal) {
+  // Intersection Observer für Scroll-basierte Animationen
+  const observerOptions = {
+    threshold: 0.02,
+    rootMargin: "0px 0px -40px 0px",
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.style.animation = getAnimationForElement(entry.target);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
+
+  // Funktion um passende Animation für Element zu wählen
+  function getAnimationForElement(element) {
+    if (element.classList.contains("product-card")) {
+      return "slideUpFade 0.45s ease-out forwards";
+    } else if (element.classList.contains("überMich-section")) {
+      return "slideInLeft 0.45s ease-out forwards";
+    } else if (element.classList.contains("contact-section")) {
+      return "slideInRight 0.45s ease-out forwards";
     }
-  });
-}, observerOptions);
-
-// Funktion um passende Animation für Element zu wählen
-function getAnimationForElement(element) {
-  if (element.classList.contains("product-card")) {
-    return "slideUpFade 0.8s ease-out forwards";
-  } else if (element.classList.contains("überMich-section")) {
-    return "slideInLeft 0.8s ease-out forwards";
-  } else if (element.classList.contains("contact-section")) {
-    return "slideInRight 0.8s ease-out forwards";
+    return "slideUpFade 0.45s ease-out forwards";
   }
-  return "slideUpFade 0.8s ease-out forwards";
-}
 
-// Beobachte alle Sektionen
-const sections = document.querySelectorAll("section");
-sections.forEach((section) => {
-  observer.observe(section);
-});
+  // Beobachte alle Sektionen
+  const sections = document.querySelectorAll("section");
+  sections.forEach((section) => {
+    observer.observe(section);
+  });
 
-// Beobachte alle Produkt-Karten
-const productCards = document.querySelectorAll(".products");
-productCards.forEach((card, index) => {
-  card.classList.add("product-card");
-  card.style.opacity = "0";
-  setTimeout(() => {
+  // Beobachte alle Produkt-Karten
+  const productCards = document.querySelectorAll(".products");
+  productCards.forEach((card) => {
+    card.classList.add("product-card");
+    card.style.opacity = "0";
     observer.observe(card);
-  }, index * 100);
-});
+  });
+}
