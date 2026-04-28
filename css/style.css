@@ -206,6 +206,18 @@ h3 {
   .hamburger.active .bar:nth-child(3) {
     transform: translateY(-8px) rotate(-45deg);
   }
+
+  .products {
+    border-radius: 0;
+  }
+
+  .dark-section {
+    border-radius: 0;
+  }
+
+  .light-section {
+    border-radius: 0;
+  }
 }
 
 .button1 {
@@ -1514,7 +1526,7 @@ html {
   .home-section {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: clamp(0.5rem, 1vw, 1.5rem);
+    gap: clamp(0.2rem, 0.5vw, 0.8rem);
     align-items: center;
     padding-top: clamp(3rem, 8vw, 6rem);
     padding-bottom: clamp(3rem, 8vw, 6rem);
@@ -1583,7 +1595,8 @@ html {
     height: auto;
     max-width: 100%;
     border-radius: 0.4rem;
-    margin-right: clamp(4rem, 8vw, 7rem);
+    margin-right: clamp(5rem, 8vw, 8rem);
+    margin-left: clamp(0.5rem, 0.5vw, 0.8rem);
   }
 
   .home-section button {
