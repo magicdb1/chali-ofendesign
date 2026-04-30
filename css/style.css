@@ -10,6 +10,10 @@ html {
   scroll-padding-top: 65px;
 }
 
+body {
+  overflow-x: hidden;
+}
+
 li {
   list-style: none;
 }
@@ -75,7 +79,7 @@ h3 {
   --orangeColor: #a66326;
   --lightBrownColor: #6f4e37;
   --darkBrownColor: #653b10;
-  --secondary--color-1: #2d241c;
+  --secondary--color-1: #32271f;
 
   /* Spacing Scale */
   --spacing-xs: 0.4rem;
@@ -156,6 +160,12 @@ h3 {
 }
 
 @media only screen and (max-width: 768px) {
+  .dark-section {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
   .nav-menu {
     position: fixed;
     left: -101%;
@@ -468,17 +478,94 @@ p {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1rem;
+  margin-bottom: 2rem;
 }
 
 .beratung-gallery img {
   width: 100%;
-  max-width: 75%;
+  max-width: 62%;
   margin: 0 auto;
   height: auto;
   aspect-ratio: auto;
   border-radius: 0.6rem;
   object-fit: initial;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.vorher-nachher-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.vorher-nachher-content {
+  width: 100%;
+  max-width: 36rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.8rem;
+  margin-top: 6.8rem;
+}
+
+.vorher-nachher-content p {
+  max-width: clamp(16rem, 56vw, 24rem);
+  text-align: center;
+  margin: 0 auto;
+  line-height: 1.75;
+}
+
+.vorher-nachher-grid {
+  width: 100%;
+  max-width: 36rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.vorher-nachher-card {
+  padding: 1.2rem;
+  border-radius: 0;
+  background-color: #ffffff;
+  border: none;
+  box-shadow: none;
+}
+
+.vorher-nachher-card h3 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.vorher-nachher-images {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.8rem;
+}
+
+.vorher-nachher-images figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.vorher-nachher-images img {
+  width: 100%;
+  border-radius: 0.5rem;
+  aspect-ratio: auto;
+  object-fit: contain;
+  box-shadow: none;
+}
+
+.vorher-nachher-images figcaption {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--grayColor);
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 
 .überMich-section img {
@@ -956,6 +1043,78 @@ a {
 
 /* Responsive Lightbox */
 @media only screen and (max-width: 768px) {
+  .vorher-nachher-grid {
+    gap: 1.2rem;
+  }
+
+  .vorher-nachher-card {
+    padding: 1.6rem 1.2rem;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+  }
+
+  .vorher-nachher-card:nth-child(odd) {
+    background-color: var(--whiteBackground);
+    color: var(--textColor);
+  }
+
+  .vorher-nachher-card:nth-child(even) {
+    background-color: var(--secondary--color-1);
+    background: linear-gradient(
+      135deg,
+      var(--secondary--color-1) 0%,
+      #3d2817 100%
+    );
+    color: var(--whiteColor);
+    border: none;
+  }
+
+  .vorher-nachher-card h3 {
+    margin-top: 1.6rem;
+    margin-bottom: 1.2rem;
+    color: inherit;
+  }
+
+  .vorher-nachher-card .divider {
+    margin-top: 0.8rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .vorher-nachher-card:nth-child(odd) .divider {
+    background-color: rgba(0, 0, 0, 0.3);
+  }
+
+  .vorher-nachher-card:nth-child(even) .divider {
+    background-color: rgba(255, 255, 255, 0.3);
+  }
+
+  .vorher-nachher-images {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .vorher-nachher-images figure {
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .vorher-nachher-images img {
+    width: 100%;
+    max-width: 62%;
+    margin: 0 auto;
+    border-radius: 0.5rem;
+    box-shadow: none;
+  }
+
+  .vorher-nachher-card:nth-child(odd) .vorher-nachher-images figcaption {
+    color: var(--grayColor);
+  }
+
+  .vorher-nachher-card:nth-child(even) .vorher-nachher-images figcaption {
+    color: var(--whiteColor);
+  }
+
   .lightbox-close {
     top: 20px;
     right: 20px;
@@ -1236,6 +1395,7 @@ html {
   .home-section,
   .products-section,
   .beratung-section,
+  .vorher-nachher-section,
   .überMich-section,
   .gallery-section,
   .light-section,
@@ -1407,8 +1567,23 @@ html {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .vorher-nachher-content {
+    max-width: 42rem;
+  }
+
+  .vorher-nachher-grid {
+    max-width: 42rem;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .vorher-nachher-images {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .beratung-gallery img {
-    max-width: 100%;
+    max-width: 82%;
+    margin: 0 auto;
   }
 
   .beratung-gallery img:last-child {
@@ -1781,6 +1956,52 @@ html {
     gap: clamp(2rem, 4vw, 3rem);
   }
 
+  .vorher-nachher-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(2rem, 4vw, 3rem);
+  }
+
+  .vorher-nachher-section.container {
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: calc(50% - 50vw);
+    padding-left: var(--spacing-container-h);
+    padding-right: var(--spacing-container-h);
+  }
+
+  .vorher-nachher-content {
+    width: 100%;
+    max-width: 42rem;
+    align-items: center;
+  }
+
+  .vorher-nachher-content h2 {
+    text-align: center;
+    width: 100%;
+  }
+
+  .vorher-nachher-grid {
+    width: 100%;
+    max-width: 42rem;
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  .vorher-nachher-card {
+    padding: 1rem;
+  }
+
+  .vorher-nachher-images {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vorher-nachher-images img {
+    height: auto;
+    max-height: 280px;
+  }
+
   .beratung-section.container {
     width: 100vw;
     max-width: 100vw;
@@ -1808,10 +2029,10 @@ html {
   }
 
   .beratung-gallery img {
-    width: 100%;
-    max-width: 100%;
-    margin: 0;
-    height: clamp(190px, 18vw, 260px);
+    width: 88%;
+    max-width: 88%;
+    margin: 0 auto;
+    height: clamp(150px, 13vw, 205px);
     object-fit: cover;
   }
 

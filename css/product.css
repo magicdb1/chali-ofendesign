@@ -10,6 +10,10 @@ html {
   scroll-padding-top: 120px;
 }
 
+body {
+  overflow-x: hidden;
+}
+
 li {
   list-style: none;
 }
@@ -79,7 +83,7 @@ a {
   --orangeColor: #a66326;
   --lightBrownColor: #6f4e37;
   --darkBrownColor: #653b10;
-  --secondary--color-1: #2d241c;
+  --secondary--color-1: #32271f;
 
   /* Spacing Scale */
   --spacing-xs: 0.4rem;
@@ -847,6 +851,17 @@ iframe {
 
 /* Responsive Lightbox */
 @media only screen and (max-width: 768px) {
+  .dark-section,
+  .speicheröfen-kachelöfen-section,
+  .cheminée-section,
+  .kleinspeicherofen-section,
+  .backofen-feuerstelle-section,
+  .kochherd-speicherherd-section {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
   .lightbox-close {
     top: 20px;
     right: 20px;
