@@ -78,13 +78,21 @@ const isIOSDevice =
   (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
 if (isIOSDevice) {
+  if (hamburger) {
+    hamburger.addEventListener(
+      "touchend",
+      (event) => {
+        event.preventDefault();
+        mobileMenu();
+      },
+      { passive: false },
+    );
+  }
+
   document.addEventListener(
     "touchend",
     (event) => {
-      const tappedNavButton = event.target.closest("a.nav-link .button1");
-      if (!tappedNavButton) return;
-
-      const link = tappedNavButton.closest("a[href]");
+      const link = event.target.closest("a.nav-link[href]");
       if (!link) return;
 
       const href = link.getAttribute("href") || "";
