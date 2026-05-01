@@ -23,6 +23,109 @@ function closeMenu() {
   }
 }
 
+// Ensure cross-page hash links (e.g. ../index.html#contact-section) always navigate reliably on mobile.
+document.addEventListener("click", (event) => {
+  const link = event.target.closest("a[href]");
+  if (!link) return;
+
+  const href = link.getAttribute("href") || "";
+  const pointsToIndexHash =
+    href.startsWith("../index.html#") ||
+    href.startsWith("index.html#") ||
+    href.startsWith("/index.html#");
+
+  if (!pointsToIndexHash) return;
+
+  const targetUrl = new URL(href, window.location.href);
+  const samePageTarget =
+    targetUrl.pathname === window.location.pathname && !!targetUrl.hash;
+
+  if (samePageTarget) return;
+
+  event.preventDefault();
+  window.location.assign(targetUrl.toString());
+});
+
+function scrollToCurrentHash() {
+  if (!window.location.hash) return;
+
+  const id = decodeURIComponent(window.location.hash.slice(1));
+  const target = document.getElementById(id);
+  if (!target) return;
+
+  const header = document.querySelector(".header");
+  const headerOffset = header ? header.offsetHeight : 0;
+  const targetTop = target.getBoundingClientRect().top + window.scrollY;
+
+  window.scrollTo({
+    top: Math.max(0, targetTop - headerOffset - 8),
+    behavior: "auto",
+  });
+}
+
+function browserSupportsWebP() {
+  const canvas = document.createElement("canvas");
+  if (!canvas.getContext) return false;
+  return canvas.toDataURL("image/webp").indexOf("data:image/webp") === 0;
+}
+
+function toWebpPath(src) {
+  if (!src) return null;
+  if (!/\.(jpe?g|png)(\?.*)?$/i.test(src)) return null;
+  return src.replace(/\.(jpe?g|png)(\?.*)?$/i, ".webp$2");
+}
+
+function upgradeImagesToWebP() {
+  if (!browserSupportsWebP()) return;
+
+  const allImages = document.querySelectorAll("img:not(#lightboxImage)");
+
+  allImages.forEach((img) => {
+    const originalSrc = img.getAttribute("src");
+    const webpSrc = toWebpPath(originalSrc);
+
+    if (!originalSrc || !webpSrc || webpSrc === originalSrc) {
+      return;
+    }
+
+    const probe = new Image();
+    probe.onload = () => {
+      img.setAttribute("src", webpSrc);
+    };
+    probe.src = webpSrc;
+  });
+}
+
+function optimizeImageLoading() {
+  const allImages = document.querySelectorAll("img");
+
+  allImages.forEach((img, index) => {
+    if (!img.hasAttribute("decoding")) {
+      img.decoding = "async";
+    }
+
+    if (!img.hasAttribute("loading") && index > 0) {
+      img.loading = "lazy";
+    }
+  });
+
+  const logoImage = document.querySelector(".nav-logo-img");
+  if (logoImage) {
+    logoImage.loading = "eager";
+    logoImage.fetchPriority = "high";
+  }
+
+  const mainVisual = document.querySelector(
+    ".home-image, .speicheröfen-kachelöfen-section img, .cheminée-section img, .kleinspeicherofen-section img, .backofen-feuerstelle-section img, .kochherd-speicherherd-section img",
+  );
+
+  if (mainVisual) {
+    mainVisual.loading = "eager";
+    mainVisual.fetchPriority = "high";
+    mainVisual.decoding = "async";
+  }
+}
+
 // ===== LOADING BAR =====
 window.addEventListener("load", () => {
   const loadingBar = document.getElementById("loadingBar");
@@ -115,7 +218,14 @@ document.addEventListener("keydown", (e) => {
 });
 
 // Gallery initialisieren wenn DOM bereit ist
-document.addEventListener("DOMContentLoaded", initGallery);
+document.addEventListener("DOMContentLoaded", () => {
+  upgradeImagesToWebP();
+  optimizeImageLoading();
+  initGallery();
+});
+
+window.addEventListener("load", scrollToCurrentHash);
+window.addEventListener("hashchange", scrollToCurrentHash);
 
 // ===== SCROLL ANIMATIONEN =====
 

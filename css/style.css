@@ -526,11 +526,53 @@ p {
 }
 
 .vorher-nachher-card {
+  width: 100%;
   padding: 1.2rem;
   border-radius: 0;
   background-color: #ffffff;
   border: none;
   box-shadow: none;
+}
+
+.vorher-nachher-card.light-section {
+  background-color: var(--whiteBackground);
+  color: var(--textColor);
+}
+
+.vorher-nachher-card.dark-section {
+  background-color: var(--secondary--color-1);
+  background: linear-gradient(
+    135deg,
+    var(--secondary--color-1) 0%,
+    #3d2817 100%
+  );
+  color: var(--whiteColor);
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding-left: clamp(1rem, 3vw, 2.5rem);
+  padding-right: clamp(1rem, 3vw, 2.5rem);
+}
+
+.vorher-nachher-card > h3,
+.vorher-nachher-card > .vorher-nachher-images {
+  width: 100%;
+  max-width: 42rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.vorher-nachher-card.dark-section h3,
+.vorher-nachher-card.dark-section p,
+.vorher-nachher-card.dark-section figcaption {
+  color: var(--whiteColor);
+}
+
+.vorher-nachher-card.light-section .divider {
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+.vorher-nachher-card.dark-section .divider {
+  background-color: rgba(255, 255, 255, 0.35);
 }
 
 .vorher-nachher-card h3 {
@@ -1054,12 +1096,12 @@ a {
     box-shadow: none;
   }
 
-  .vorher-nachher-card:nth-child(odd) {
+  .vorher-nachher-card.light-section {
     background-color: var(--whiteBackground);
     color: var(--textColor);
   }
 
-  .vorher-nachher-card:nth-child(even) {
+  .vorher-nachher-card.dark-section {
     background-color: var(--secondary--color-1);
     background: linear-gradient(
       135deg,
@@ -1081,11 +1123,11 @@ a {
     margin-bottom: 0.8rem;
   }
 
-  .vorher-nachher-card:nth-child(odd) .divider {
+  .vorher-nachher-card.light-section .divider {
     background-color: rgba(0, 0, 0, 0.3);
   }
 
-  .vorher-nachher-card:nth-child(even) .divider {
+  .vorher-nachher-card.dark-section .divider {
     background-color: rgba(255, 255, 255, 0.3);
   }
 
@@ -1107,11 +1149,11 @@ a {
     box-shadow: none;
   }
 
-  .vorher-nachher-card:nth-child(odd) .vorher-nachher-images figcaption {
+  .vorher-nachher-card.light-section .vorher-nachher-images figcaption {
     color: var(--grayColor);
   }
 
-  .vorher-nachher-card:nth-child(even) .vorher-nachher-images figcaption {
+  .vorher-nachher-card.dark-section .vorher-nachher-images figcaption {
     color: var(--whiteColor);
   }
 
