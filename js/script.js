@@ -87,19 +87,20 @@ function navigateToHref(href) {
   const currentPath = normalizePath(window.location.pathname);
   const targetPath = normalizePath(targetUrl.pathname);
 
+  // Cross-page hash navigation: navigate first, scroll only after target page fully loads.
+  if (targetPath !== currentPath && targetUrl.hash) {
+    setPendingHashTarget(targetPath, targetUrl.hash);
+    const destination = `${targetUrl.origin}${targetPath}${targetUrl.search}`;
+    window.location.assign(destination);
+    return;
+  }
+
   if (currentPath === targetPath && targetUrl.hash) {
     if (window.location.hash !== targetUrl.hash) {
       window.location.hash = targetUrl.hash;
     } else {
       scrollToCurrentHash();
     }
-    return;
-  }
-
-  if (targetPath !== currentPath && targetUrl.hash) {
-    setPendingHashTarget(targetPath, targetUrl.hash);
-    const destination = `${targetUrl.origin}${targetPath}${targetUrl.search}`;
-    window.location.assign(destination);
     return;
   }
 
@@ -315,10 +316,10 @@ document.addEventListener("DOMContentLoaded", () => {
   upgradeImagesToWebP();
   optimizeImageLoading();
   initGallery();
-  applyInitialHashNavigation();
 });
 
 window.addEventListener("load", () => {
+  applyInitialHashNavigation();
   if (window.location.hash) {
     scrollToCurrentHash();
   }
