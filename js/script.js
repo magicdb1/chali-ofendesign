@@ -107,6 +107,16 @@ function scrollToCurrentHash() {
   });
 }
 
+function scheduleHashScrollCorrections() {
+  if (!window.location.hash) return;
+
+  // Re-apply hash scrolling while images/layout settle (important on iOS Safari).
+  const delays = [0, 120, 260, 500, 900, 1500];
+  delays.forEach((delay) => {
+    window.setTimeout(scrollToCurrentHash, delay);
+  });
+}
+
 function browserSupportsWebP() {
   const canvas = document.createElement("canvas");
   if (!canvas.getContext) return false;
@@ -266,10 +276,18 @@ document.addEventListener("DOMContentLoaded", () => {
   upgradeImagesToWebP();
   optimizeImageLoading();
   initGallery();
+  scheduleHashScrollCorrections();
 });
 
-window.addEventListener("load", scrollToCurrentHash);
-window.addEventListener("hashchange", scrollToCurrentHash);
+window.addEventListener("load", () => {
+  scrollToCurrentHash();
+  scheduleHashScrollCorrections();
+});
+
+window.addEventListener("hashchange", () => {
+  scrollToCurrentHash();
+  scheduleHashScrollCorrections();
+});
 
 // ===== SCROLL ANIMATIONEN =====
 
