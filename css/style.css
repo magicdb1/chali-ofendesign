@@ -587,17 +587,23 @@ p {
 }
 
 .vorher-nachher-card.dark-section {
+  color: var(--whiteColor);
+}
+
+.vorher-nachher-grid > .dark-section {
   background-color: var(--secondary--color-1);
   background: linear-gradient(
     135deg,
     var(--secondary--color-1) 0%,
     #3d2817 100%
   );
-  color: var(--whiteColor);
   width: 100vw;
   margin-left: calc(50% - 50vw);
   padding-left: clamp(1rem, 3vw, 2.5rem);
   padding-right: clamp(1rem, 3vw, 2.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .vorher-nachher-card > h3,
@@ -606,6 +612,12 @@ p {
   max-width: 42rem;
   margin-left: auto;
   margin-right: auto;
+}
+
+.vorher-nachher-grid > .dark-section .vorher-nachher-card {
+  background-color: transparent;
+  padding: 0;
+  width: 100%;
 }
 
 .vorher-nachher-card.dark-section h3,
@@ -1149,13 +1161,20 @@ a {
     color: var(--textColor);
   }
 
-  .vorher-nachher-card.dark-section {
+  .vorher-nachher-grid > .dark-section {
     background-color: var(--secondary--color-1);
     background: linear-gradient(
       135deg,
       var(--secondary--color-1) 0%,
       #3d2817 100%
     );
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    padding-left: clamp(1rem, 3vw, 2.5rem);
+    padding-right: clamp(1rem, 3vw, 2.5rem);
+  }
+
+  .vorher-nachher-card.dark-section {
     color: var(--whiteColor);
     border: none;
   }
