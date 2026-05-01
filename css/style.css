@@ -1144,7 +1144,7 @@ a {
 }
 
 /* Responsive Lightbox */
-@media only screen and (max-width: 900px) {
+@media only screen and (max-width: 1020px) {
   .vorher-nachher-grid {
     gap: 1.2rem;
   }
