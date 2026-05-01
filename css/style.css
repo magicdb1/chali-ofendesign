@@ -595,9 +595,7 @@ p {
   );
   color: var(--whiteColor);
   width: 100vw;
-  max-width: 100vw;
   margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
   padding-left: clamp(1rem, 3vw, 2.5rem);
   padding-right: clamp(1rem, 3vw, 2.5rem);
 }
