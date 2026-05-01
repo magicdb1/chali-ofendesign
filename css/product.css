@@ -122,9 +122,11 @@ a {
   width: 25px;
   height: 3px;
   margin: 5px auto;
-  -webkit-transition: all 0.3s ease-in-out;
-  transition: all 0.3s ease-in-out;
+  -webkit-transition: transform 0.24s ease, opacity 0.18s ease;
+  transition: transform 0.24s ease, opacity 0.18s ease;
   transform-origin: center;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
   background-color: var(--textColor);
 }
 
@@ -190,16 +192,19 @@ a {
 
   .nav-menu {
     position: fixed;
-    left: -101%;
+    left: 0;
     top: 3.5rem;
     z-index: 30;
     flex-direction: column;
     background-color: var(--whiteBackground);
+    transform: translate3d(-105%, 0, 0);
+    will-change: transform;
+    pointer-events: none;
     width: 100%;
     border-bottom-left-radius: 10px;
     border-bottom-right-radius: 10px;
     text-align: center;
-    transition: 0.3s;
+    transition: transform 0.28s ease;
     box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
   }
 
@@ -208,7 +213,8 @@ a {
   }
 
   .nav-menu.active {
-    left: 0;
+    transform: translate3d(0, 0, 0);
+    pointer-events: auto;
   }
 
   .nav-item {
@@ -226,6 +232,8 @@ a {
   .hamburger {
     display: block;
     cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
 
   .hamburger.active .bar:nth-child(2) {

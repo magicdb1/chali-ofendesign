@@ -1,26 +1,18 @@
 const hamburger = document.querySelector(".hamburger");
 const navMenu = document.querySelector(".nav-menu");
 
-let lastHamburgerTouch = 0;
-
 if (hamburger) {
-  hamburger.addEventListener(
-    "touchend",
-    (event) => {
-      lastHamburgerTouch = Date.now();
+  if (window.PointerEvent) {
+    hamburger.addEventListener("pointerup", (event) => {
+      if (event.pointerType === "mouse" && event.button !== 0) {
+        return;
+      }
       event.preventDefault();
       mobileMenu();
-    },
-    { passive: false },
-  );
-
-  hamburger.addEventListener("click", (event) => {
-    if (Date.now() - lastHamburgerTouch < 450) {
-      event.preventDefault();
-      return;
-    }
-    mobileMenu();
-  });
+    });
+  } else {
+    hamburger.addEventListener("click", mobileMenu);
+  }
 }
 
 function mobileMenu() {
