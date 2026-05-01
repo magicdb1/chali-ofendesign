@@ -167,6 +167,29 @@ h3 {
     margin-right: 0;
   }
 
+  .nav-link,
+  .nav-link:hover,
+  .nav-link:active {
+    transform: none;
+  }
+
+  .nav-link::after,
+  .nav-link:hover::after,
+  .nav-link:active::after {
+    width: 0;
+  }
+
+  .button1,
+  .button1:hover,
+  .button1:active {
+    transform: none;
+  }
+
+  .nav-link,
+  .button1 {
+    touch-action: manipulation;
+  }
+
   .nav-menu {
     position: fixed;
     left: -101%;

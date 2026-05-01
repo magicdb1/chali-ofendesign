@@ -230,7 +230,9 @@ window.addEventListener("hashchange", scrollToCurrentHash);
 
 // ===== SCROLL ANIMATIONEN =====
 
-const disableScrollReveal = document.body.classList.contains("no-scroll-reveal");
+const disableScrollReveal =
+  document.body.classList.contains("no-scroll-reveal") ||
+  window.matchMedia("(hover: none), (pointer: coarse)").matches;
 
 if (!disableScrollReveal) {
   // Intersection Observer für Scroll-basierte Animationen
