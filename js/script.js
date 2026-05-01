@@ -1,8 +1,23 @@
 const hamburger = document.querySelector(".hamburger");
 const navMenu = document.querySelector(".nav-menu");
 
+const isIOSDevice =
+  /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
 if (hamburger) {
-  hamburger.addEventListener("click", mobileMenu);
+  if (isIOSDevice) {
+    hamburger.addEventListener(
+      "touchend",
+      (event) => {
+        event.preventDefault();
+        mobileMenu();
+      },
+      { passive: false },
+    );
+  } else {
+    hamburger.addEventListener("click", mobileMenu);
+  }
 }
 
 function mobileMenu() {
@@ -72,23 +87,7 @@ document.addEventListener("click", (event) => {
   navigateToHref(href);
 });
 
-// iOS Safari fallback: taps on nested button inside anchor can be unreliable.
-const isIOSDevice =
-  /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-
 if (isIOSDevice) {
-  if (hamburger) {
-    hamburger.addEventListener(
-      "touchend",
-      (event) => {
-        event.preventDefault();
-        mobileMenu();
-      },
-      { passive: false },
-    );
-  }
-
   document.addEventListener(
     "touchend",
     (event) => {
