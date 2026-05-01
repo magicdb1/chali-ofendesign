@@ -1,5 +1,6 @@
 const hamburger = document.querySelector(".hamburger");
 const navMenu = document.querySelector(".nav-menu");
+const PENDING_HASH_KEY = "pendingHashTargetV2";
 
 if (hamburger) {
   if (window.PointerEvent) {
@@ -37,6 +38,50 @@ function normalizePath(pathname) {
   return pathname.replace(/\/index\.html$/i, "/");
 }
 
+function setPendingHashTarget(path, hash) {
+  try {
+    const payload = {
+      path,
+      hash,
+      expiresAt: Date.now() + 20000,
+    };
+    window.sessionStorage.setItem(PENDING_HASH_KEY, JSON.stringify(payload));
+  } catch {
+    // no-op if sessionStorage is unavailable
+  }
+}
+
+function consumePendingHashTarget() {
+  try {
+    const raw = window.sessionStorage.getItem(PENDING_HASH_KEY);
+    if (!raw) return null;
+
+    window.sessionStorage.removeItem(PENDING_HASH_KEY);
+    const parsed = JSON.parse(raw);
+    if (!parsed || Date.now() > parsed.expiresAt) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function scrollToHash(hash) {
+  if (!hash) return;
+
+  const id = decodeURIComponent(hash.replace(/^#/, ""));
+  const target = document.getElementById(id);
+  if (!target) return;
+
+  const header = document.querySelector(".header");
+  const headerOffset = header ? header.offsetHeight : 0;
+  const targetTop = target.getBoundingClientRect().top + window.scrollY;
+
+  window.scrollTo({
+    top: Math.max(0, targetTop - headerOffset - 8),
+    behavior: "auto",
+  });
+}
+
 function navigateToHref(href) {
   const targetUrl = new URL(href, window.location.href);
   const currentPath = normalizePath(window.location.pathname);
@@ -48,6 +93,13 @@ function navigateToHref(href) {
     } else {
       scrollToCurrentHash();
     }
+    return;
+  }
+
+  if (targetPath !== currentPath && targetUrl.hash) {
+    setPendingHashTarget(targetPath, targetUrl.hash);
+    const destination = `${targetUrl.origin}${targetPath}${targetUrl.search}`;
+    window.location.assign(destination);
     return;
   }
 
@@ -83,30 +135,25 @@ document.addEventListener("click", (event) => {
 });
 
 function scrollToCurrentHash() {
-  if (!window.location.hash) return;
-
-  const id = decodeURIComponent(window.location.hash.slice(1));
-  const target = document.getElementById(id);
-  if (!target) return;
-
-  const header = document.querySelector(".header");
-  const headerOffset = header ? header.offsetHeight : 0;
-  const targetTop = target.getBoundingClientRect().top + window.scrollY;
-
-  window.scrollTo({
-    top: Math.max(0, targetTop - headerOffset - 8),
-    behavior: "auto",
-  });
+  scrollToHash(window.location.hash);
 }
 
-function scheduleHashScrollCorrections() {
-  if (!window.location.hash) return;
+function applyInitialHashNavigation() {
+  const pending = consumePendingHashTarget();
+  const currentPath = normalizePath(window.location.pathname);
 
-  // Re-apply hash scrolling while images/layout settle (important on iOS Safari).
-  const delays = [0, 120, 260, 500, 900, 1500];
-  delays.forEach((delay) => {
-    window.setTimeout(scrollToCurrentHash, delay);
-  });
+  if (pending && pending.path === currentPath && pending.hash) {
+    const newUrl = `${window.location.pathname}${window.location.search}${pending.hash}`;
+    window.history.replaceState(null, "", newUrl);
+    scrollToHash(pending.hash);
+    window.setTimeout(() => scrollToHash(pending.hash), 450);
+    return;
+  }
+
+  if (window.location.hash) {
+    scrollToCurrentHash();
+    window.setTimeout(scrollToCurrentHash, 450);
+  }
 }
 
 function browserSupportsWebP() {
@@ -268,17 +315,17 @@ document.addEventListener("DOMContentLoaded", () => {
   upgradeImagesToWebP();
   optimizeImageLoading();
   initGallery();
-  scheduleHashScrollCorrections();
+  applyInitialHashNavigation();
 });
 
 window.addEventListener("load", () => {
-  scrollToCurrentHash();
-  scheduleHashScrollCorrections();
+  if (window.location.hash) {
+    scrollToCurrentHash();
+  }
 });
 
 window.addEventListener("hashchange", () => {
   scrollToCurrentHash();
-  scheduleHashScrollCorrections();
 });
 
 // ===== SCROLL ANIMATIONEN =====
