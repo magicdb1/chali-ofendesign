@@ -1,23 +1,26 @@
 const hamburger = document.querySelector(".hamburger");
 const navMenu = document.querySelector(".nav-menu");
 
-const isIOSDevice =
-  /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+let lastHamburgerTouch = 0;
 
 if (hamburger) {
-  if (isIOSDevice) {
-    hamburger.addEventListener(
-      "touchend",
-      (event) => {
-        event.preventDefault();
-        mobileMenu();
-      },
-      { passive: false },
-    );
-  } else {
-    hamburger.addEventListener("click", mobileMenu);
-  }
+  hamburger.addEventListener(
+    "touchend",
+    (event) => {
+      lastHamburgerTouch = Date.now();
+      event.preventDefault();
+      mobileMenu();
+    },
+    { passive: false },
+  );
+
+  hamburger.addEventListener("click", (event) => {
+    if (Date.now() - lastHamburgerTouch < 450) {
+      event.preventDefault();
+      return;
+    }
+    mobileMenu();
+  });
 }
 
 function mobileMenu() {
@@ -86,24 +89,6 @@ document.addEventListener("click", (event) => {
   event.preventDefault();
   navigateToHref(href);
 });
-
-if (isIOSDevice) {
-  document.addEventListener(
-    "touchend",
-    (event) => {
-      const link = event.target.closest("a.nav-link[href]");
-      if (!link) return;
-
-      const href = link.getAttribute("href") || "";
-      if (!href) return;
-
-      event.preventDefault();
-      closeMenu();
-      navigateToHref(href);
-    },
-    { passive: false },
-  );
-}
 
 function scrollToCurrentHash() {
   if (!window.location.hash) return;
