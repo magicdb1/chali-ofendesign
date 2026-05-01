@@ -1144,7 +1144,7 @@ a {
 }
 
 /* Responsive Lightbox */
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 800px) {
   .vorher-nachher-grid {
     gap: 1.2rem;
   }
@@ -1180,8 +1180,9 @@ a {
   }
 
   .vorher-nachher-card h3 {
-    margin-top: 1.6rem;
+    margin-top: 2.8rem;
     margin-bottom: 1.2rem;
+    font-size: 1.4rem;
     color: inherit;
   }
 
@@ -1492,8 +1493,6 @@ html {
 /* ============================================================= */
 /* DESKTOP & TABLET RESPONSIVE DESIGN - Mobile First Approach */
 /* ============================================================= */
-
-/* ===== TABLET: 768px ===== */
 
 /* ===== DESKTOP: 1024px ===== */
 @media only screen and (min-width: 1024px) {
