@@ -192,13 +192,15 @@ function upgradeImagesToWebP() {
 
 function optimizeImageLoading() {
   const allImages = document.querySelectorAll("img");
+  const currentPath = window.location.pathname;
+  const isHomePage = currentPath === "/" || /\/index\.html$/i.test(currentPath);
 
   allImages.forEach((img, index) => {
     if (!img.hasAttribute("decoding")) {
       img.decoding = "async";
     }
 
-    if (!img.hasAttribute("loading") && index > 0) {
+    if (!isHomePage && !img.hasAttribute("loading") && index > 0) {
       img.loading = "lazy";
     }
   });
