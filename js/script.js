@@ -23,6 +23,27 @@ function closeMenu() {
   }
 }
 
+function normalizePath(pathname) {
+  return pathname.replace(/\/index\.html$/i, "/");
+}
+
+function navigateToHref(href) {
+  const targetUrl = new URL(href, window.location.href);
+  const currentPath = normalizePath(window.location.pathname);
+  const targetPath = normalizePath(targetUrl.pathname);
+
+  if (currentPath === targetPath && targetUrl.hash) {
+    if (window.location.hash !== targetUrl.hash) {
+      window.location.hash = targetUrl.hash;
+    } else {
+      scrollToCurrentHash();
+    }
+    return;
+  }
+
+  window.location.assign(targetUrl.toString());
+}
+
 // Ensure cross-page hash links (e.g. ../index.html#contact-section) always navigate reliably on mobile.
 document.addEventListener("click", (event) => {
   const link = event.target.closest("a[href]");
@@ -42,13 +63,40 @@ document.addEventListener("click", (event) => {
 
   const targetUrl = new URL(href, window.location.href);
   const samePageTarget =
-    targetUrl.pathname === window.location.pathname && !!targetUrl.hash;
+    normalizePath(targetUrl.pathname) === normalizePath(window.location.pathname) &&
+    !!targetUrl.hash;
 
   if (samePageTarget) return;
 
   event.preventDefault();
-  window.location.assign(targetUrl.toString());
+  navigateToHref(href);
 });
+
+// iOS Safari fallback: taps on nested button inside anchor can be unreliable.
+const isIOSDevice =
+  /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+if (isIOSDevice) {
+  document.addEventListener(
+    "touchend",
+    (event) => {
+      const tappedNavButton = event.target.closest("a.nav-link .button1");
+      if (!tappedNavButton) return;
+
+      const link = tappedNavButton.closest("a[href]");
+      if (!link) return;
+
+      const href = link.getAttribute("href") || "";
+      if (!href) return;
+
+      event.preventDefault();
+      closeMenu();
+      navigateToHref(href);
+    },
+    { passive: false },
+  );
+}
 
 function scrollToCurrentHash() {
   if (!window.location.hash) return;
