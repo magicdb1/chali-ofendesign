@@ -192,6 +192,7 @@ a {
     position: fixed;
     left: -101%;
     top: 3.5rem;
+    z-index: 30;
     flex-direction: column;
     background-color: var(--whiteBackground);
     width: 100%;
@@ -758,6 +759,7 @@ iframe {
   position: fixed;
   top: 0;
   left: 0;
+  pointer-events: none;
   height: 3px;
   background: linear-gradient(
     90deg,

@@ -29,8 +29,11 @@ document.addEventListener("click", (event) => {
   if (!link) return;
 
   const href = link.getAttribute("href") || "";
+  const pathname = window.location.pathname;
+  const isIndexPage = pathname === "/" || /\/index\.html$/i.test(pathname);
+
   const pointsToIndexHash =
-    href.startsWith("/#") ||
+    (!isIndexPage && href.startsWith("/#")) ||
     href.startsWith("../index.html#") ||
     href.startsWith("index.html#") ||
     href.startsWith("/index.html#");
