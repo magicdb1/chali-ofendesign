@@ -30,6 +30,7 @@ document.addEventListener("click", (event) => {
 
   const href = link.getAttribute("href") || "";
   const pointsToIndexHash =
+    href.startsWith("/#") ||
     href.startsWith("../index.html#") ||
     href.startsWith("index.html#") ||
     href.startsWith("/index.html#");
