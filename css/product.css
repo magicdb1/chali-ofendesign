@@ -122,8 +122,12 @@ a {
   width: 25px;
   height: 3px;
   margin: 5px auto;
-  -webkit-transition: transform 0.24s ease, opacity 0.18s ease;
-  transition: transform 0.24s ease, opacity 0.18s ease;
+  -webkit-transition:
+    transform 0.24s ease,
+    opacity 0.18s ease;
+  transition:
+    transform 0.24s ease,
+    opacity 0.18s ease;
   transform-origin: center;
   will-change: transform, opacity;
   backface-visibility: hidden;

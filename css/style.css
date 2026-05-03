@@ -1478,481 +1478,401 @@ html {
     transition: none !important;
   }
 }
-
-/* ============================================================= */
-/* DESKTOP & TABLET RESPONSIVE DESIGN - Mobile First Approach */
-/* ============================================================= */
-
-/* ===== DESKTOP: 1024px ===== */
-@media only screen and (min-width: 1024px) {
-  :root {
-    --spacing-container-v: clamp(4rem, 9vw, 6.25rem);
-    --spacing-container-h: clamp(2rem, 4vw, 3rem);
-    --container-gap: clamp(3.5rem, 7vw, 4.5rem);
+/* =========================
+   DESKTOP LAYOUT FINAL CLEAN
+   ========================= */
+@media (min-width: 1024px) {
+  /* GLOBAL */
+  .container {
+    width: min(100%, 1120px);
+    margin-left: auto;
+    margin-right: auto;
   }
 
-  /* Prevent horizontal scrollbar for fullwidth sections */
-  body {
-    overflow-x: hidden;
+  section.container {
+    padding-left: 2rem;
+    padding-right: 2rem;
   }
 
-  /* Typography Scale für Desktop */
-  h1 {
-    font-size: clamp(2.8rem, 5vw, 4rem);
+  h1,
+  h2,
+  h3 {
+    line-height: 1.2;
   }
 
   h2 {
-    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-size: 2.2rem;
+    text-align: center;
   }
 
   h3 {
-    font-size: clamp(1.2rem, 2vw, 1.6rem);
+    font-size: 1.25rem;
   }
 
   p {
-    max-width: clamp(22rem, 95vw, 50rem);
-    font-size: clamp(0.95rem, 1.1vw, 1.1rem);
+    font-size: 1rem;
+    line-height: 1.75;
+    max-width: 620px;
   }
 
-  /* Home Section - Hero Layout mit Edge-to-Edge Hintergrund */
+  /* HOME */
   .home-section {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
-    align-items: center;
-    padding-top: clamp(4rem, 100vw, 7rem);
-    padding-bottom: clamp(4rem, 100vw, 7rem);
-    /* Fullwidth Hintergrund */
-    width: 100vw;
-    max-width: 100vw;
-    margin-left: calc(50% - 50vw);
-    padding-left: var(--spacing-container-h);
-    padding-right: var(--spacing-container-h);
-  }
-
-  .home-section.container {
-    width: 100vw;
-    max-width: 100vw;
-    margin-left: calc(50% - 50vw);
-    padding-left: var(--spacing-container-h);
-    padding-right: var(--spacing-container-h);
-  }
-
-  .home-section .home-content {
-    text-align: left;
-    order: 1;
-    justify-content: flex-start;
-    align-items: flex-start;
-    padding-left: clamp(1rem, 1vw, 6rem);
-  }
-
-  .home-section .home-content .divider {
-    margin-left: 0;
-    margin-right: 0;
-    margin-top: clamp(1rem, 1.5vw, 1.5rem);
-    margin-bottom: clamp(1rem, 1.5vw, 1.5rem);
     width: 100%;
-    max-width: 28rem;
+    max-width: none;
+    min-height: 90vh;
+    padding: 6rem max(3rem, calc((100vw - 1120px) / 2 + 2rem));
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 5rem;
+    text-align: left;
   }
 
-  .home-section .home-content a {
+  .home-content {
+    max-width: 430px;
     align-items: flex-start;
   }
 
   .home-section h1 {
-    font-size: clamp(3rem, 6vw, 4rem);
-    text-align: left;
-    margin: 0;
-    margin-bottom: clamp(1.5rem, 2vw, 2.5rem);
-    padding-bottom: 0;
-  }
-
-  .home-section p {
-    text-align: left !important;
-    line-height: 1.8;
-    max-width: 28rem;
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    padding: 0 !important;
-    display: block;
-  }
-
-  .home-section .home-image {
-    grid-column: 2;
-    grid-row: 1;
-    order: 2;
-    width: 100%;
-    height: auto;
-    max-width: 100%;
-    border-radius: 0.4rem;
-    margin-right: clamp(5rem, 8vw, 8rem);
-    margin-left: clamp(0.5rem, 0.5vw, 0.8rem);
-  }
-
-  .home-section button {
-    margin-top: clamp(2rem, 3vw, 3rem);
-    margin-bottom: 0;
-    align-self: flex-start;
-  }
-  .products-section {
-    padding-top: clamp(4rem, 9vw, 6.25rem);
-    padding-bottom: clamp(4rem, 9vw, 6.25rem);
-  }
-  /* Products Section - 2 Spalten pro Reihe auf Desktop */
-  .products-content {
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    column-gap: clamp(1.5rem, 2vw, 2rem);
-    row-gap: clamp(2rem, 4vw, 1rem);
-    width: 100%;
-    max-width: 720px;
-    margin: 0 auto;
-  }
-
-  .light-section:first-child {
-    grid-column: span 12;
-    text-align: left;
-    padding: clamp(2rem, 4vw, 3rem);
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding-left: clamp(2.5rem, 5vw, 4rem);
-    margin: 0 auto;
-    max-width: 700px;
-    width: 100%;
-  }
-
-  .light-section:first-child h2 {
-    margin: 0;
-    text-align: center;
-  }
-
-  .light-section:first-child .divider {
-    margin-left: 0;
-    margin-right: 0;
-    margin-top: clamp(1rem, 1.5vw, 1.2rem);
-    margin-bottom: clamp(1rem, 1.5vw, 1.2rem);
-    width: 100%;
-    max-width: 600px;
-  }
-
-  .light-section:first-child p {
-    text-align: left;
-    max-width: 28rem;
-    margin: 0;
+    font-size: clamp(3.2rem, 4.5vw, 4.6rem);
+    line-height: 1;
     padding: 0;
   }
 
+  .home-content .divider,
+  .home-content p {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .home-section button {
+    margin-top: 2rem;
+    margin-bottom: 0;
+  }
+
+  .home-image {
+    width: 560px;
+    max-width: 50vw;
+    height: auto;
+    object-fit: contain;
+  }
+
+  /* PRODUKTE */
+  .products-section {
+    padding-top: 7rem;
+    padding-bottom: 7rem;
+  }
+
+  .products-content {
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.8rem;
+    max-width: 900px;
+  }
+
+  .products-content > .light-section:first-child {
+    grid-column: 1 / -1;
+    padding-bottom: 4rem;
+    background: transparent;
+  }
+
+  .products-content > .light-section:first-child p {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
   .products {
-    grid-column: span 12;
-    grid-row: span 2;
-    gap: clamp(1rem, 1.5vw, 1.5rem);
     width: 100%;
-    padding: clamp(0.8rem, 1.2vw, 1.2rem);
-    border-radius: 0.8rem;
-  }
-
-  .product-centered-desktop {
-    grid-column: span 12;
-    grid-row: span 2;
-  }
-
-  /* Make all products dark-section on desktop */
-  .products.light-section {
-    background-color: var(--secondary--color-1);
-    background: linear-gradient(
-      135deg,
-      var(--secondary--color-1) 0%,
-      #3d2817 100%
-    );
+    max-width: 420px;
+    justify-self: center;
+    padding: 2.2rem 1.8rem;
+    border-radius: 0.4rem;
+    background: linear-gradient(135deg, var(--secondary--color-1), #3d2817);
     color: var(--whiteColor);
-  }
-
-  .products.light-section h3,
-  .products.light-section p {
-    color: var(--whiteColor);
-  }
-
-  .products.light-section .divider {
-    background-color: rgba(255, 255, 255, 0.3);
-  }
-
-  .products.light-section .button1 {
-    background-color: transparent;
-    color: var(--whiteColor);
-    border: 2px solid var(--whiteColor);
-  }
-
-  .products.light-section .button1:hover {
-    background-color: var(--whiteColor);
-    color: var(--secondary--color-1);
-    opacity: 1;
+    justify-content: flex-start;
+    gap: 1.4rem;
   }
 
   .products h3 {
-    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    color: var(--whiteColor);
     text-align: center;
+    margin: 0;
+    min-height: auto;
+  }
+
+  .products .divider {
+    background-color: rgba(255, 255, 255, 0.35);
+    margin: 1rem auto;
   }
 
   .products img {
-    aspect-ratio: 4/3;
+    width: 100%;
+    max-width: 100%;
+    height: 280px;
     object-fit: cover;
-    width: 100%;
-    height: auto;
+    border-radius: 0.5rem;
   }
 
-  /* Gallery - 3 Spalten Grid */
-  .gallery {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: clamp(1.5rem, 3vw, 2.5rem);
-    padding: 0 clamp(2rem, 4vw, 4rem);
-    width: 100%;
-    max-width: 1280px;
-    margin: 0 auto;
+  .products .button1,
+  .products.light-section .button1 {
+    color: var(--whiteColor);
+    border-color: var(--whiteColor);
+    margin: 1rem 0 0;
   }
 
-  .gallery img {
-    aspect-ratio: 4/3;
-    object-fit: cover;
-    width: 100%;
-    height: auto;
-    border-radius: 0.6rem;
-    transition: all 0.3s ease;
+  .products .button1:hover,
+  .products.light-section .button1:hover {
+    background-color: var(--whiteColor);
+    color: var(--secondary--color-1);
   }
 
-  .gallery img:hover {
-    transform: scale(1.04);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+  .product-centered-desktop {
+    grid-column: 1 / -1;
+    width: 420px;
+    max-width: 420px;
+    justify-self: center;
   }
 
-  /* About Section - centered single column */
+  /* ÜBER MICH */
   .überMich-section {
-    display: flex;
-    flex-direction: column;
-    gap: clamp(2rem, 3vw, 3rem);
-    align-items: center;
+    width: 100%;
+    max-width: none;
+    padding-top: 3rem;
+    padding-bottom: 6rem;
   }
 
   .überMich-content {
-    text-align: left;
-    order: 1;
-    justify-content: center;
-    align-items: center;
+    width: min(100%, 1180px);
     margin: 0 auto;
-    gap: clamp(0.4rem, 0.8vw, 0.7rem);
-  }
-
-  .überMich-content .about-product-image {
-    order: 0;
-    margin-top: clamp(-0.5rem, -0.8vw, -0.25rem);
-    margin-bottom: clamp(0.25rem, 0.6vw, 0.5rem);
-  }
-
-  .überMich-section img {
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    aspect-ratio: 4/5;
-    object-fit: cover;
-    border-radius: 0.8rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
   }
 
   .überMich-content h2 {
-    text-align: left;
-    font-size: clamp(1.6rem, 3vw, 2.2rem);
-    margin-bottom: 1.2rem;
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 0;
+  }
+
+  .überMich-content .divider {
+    display: none;
+  }
+
+  .überMich-section img.about-product-image {
+    width: 100%;
+    max-width: 540px;
+    justify-self: end;
   }
 
   .überMich-content p {
-    text-align: left;
-    line-height: 1.9;
+    max-width: 560px;
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.75;
   }
 
+  /* BERATUNG / PLANUNG */
   .beratung-section {
+    width: 100%;
+    max-width: none;
+    padding: 7rem 2rem;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: clamp(2rem, 4vw, 3rem);
-  }
-
-  .vorher-nachher-section {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: clamp(2rem, 4vw, 3rem);
-  }
-
-  .vorher-nachher-section.container {
-    width: 100vw;
-    max-width: 100vw;
-    margin-left: calc(50% - 50vw);
-    padding-left: var(--spacing-container-h);
-    padding-right: var(--spacing-container-h);
-  }
-
-  .vorher-nachher-content {
-    width: 100%;
-    max-width: 42rem;
-    align-items: center;
-  }
-
-  .vorher-nachher-content h2 {
-    text-align: center;
-    width: 100%;
-  }
-
-  .vorher-nachher-grid {
-    width: 100%;
-    max-width: 42rem;
-    grid-template-columns: 1fr;
-    gap: 1.2rem;
-  }
-
-  .vorher-nachher-card {
-    padding: 1rem;
-  }
-
-  .vorher-nachher-images {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .vorher-nachher-images img {
-    height: auto;
-    max-height: 280px;
-  }
-
-  .beratung-section.container {
-    width: 100vw;
-    max-width: 100vw;
-    margin-left: calc(50% - 50vw);
-    padding-left: var(--spacing-container-h);
-    padding-right: var(--spacing-container-h);
+    gap: 3rem;
   }
 
   .beratung-content {
-    width: 100%;
-    max-width: 42rem;
-    align-items: flex-start;
+    margin-top: 0;
+    max-width: 720px;
+    align-items: center;
+    text-align: center;
   }
 
   .beratung-content h2 {
     text-align: center;
-    width: 100%;
+    font-size: 2.2rem;
+  }
+
+  .beratung-content p {
+    max-width: 720px;
+    text-align: left;
   }
 
   .beratung-gallery {
-    width: 100%;
-    max-width: 72rem;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: stretch;
-  }
-
-  .beratung-gallery img {
-    width: 88%;
-    max-width: 88%;
+    width: min(100%, 680px);
+    max-width: 680px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
     margin: 0 auto;
-    height: clamp(150px, 13vw, 205px);
-    object-fit: cover;
   }
 
-  .beratung-gallery img:nth-child(2) {
-    object-position: center 72%;
-  }
-
-  .beratung-gallery img:last-child {
+  .beratung-gallery img,
+  .beratung-gallery img:nth-child(2),
+  .beratung-gallery img:nth-child(3) {
     grid-column: auto;
+    width: 100%;
+    object-fit: cover;
+    padding: 0;
+    background: none;
+    border-radius: 0.5rem;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+  }
+
+  .beratung-gallery img:nth-child(1) {
+    object-fit: contain;
+    background: var(--whiteBackground);
+  }
+
+  .beratung-gallery img:hover {
+    transform: scale(1.02);
+  }
+
+  /* VORHER / NACHHER */
+  .vorher-nachher-section {
+    width: 100%;
+    max-width: none;
+    padding-top: 7rem;
+    padding-bottom: 7rem;
+  }
+
+  .vorher-nachher-content {
+    margin-top: 0;
+  }
+
+  .vorher-nachher-grid {
+    width: min(100%, 780px);
+    max-width: 780px;
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+
+  .vorher-nachher-grid > .dark-section,
+  .vorher-nachher-grid > .light-section {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    display: block;
+    border-radius: 0.6rem;
+    background: linear-gradient(135deg, var(--secondary--color-1), #3d2817);
+  }
+
+  .vorher-nachher-card,
+  .vorher-nachher-card.light-section,
+  .vorher-nachher-card.dark-section {
+    width: 100%;
+    min-height: 620px;
+    background: transparent;
+    color: var(--whiteColor);
+    padding: 4rem 3.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 0.6rem;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.18);
+  }
+
+  .vorher-nachher-card h3,
+  .vorher-nachher-card.light-section h3,
+  .vorher-nachher-card.dark-section h3 {
+    color: var(--whiteColor);
+    text-align: center;
+    font-size: 1.35rem;
+    margin-bottom: 2rem;
+  }
+
+  .vorher-nachher-card figcaption,
+  .vorher-nachher-card.light-section figcaption,
+  .vorher-nachher-card.dark-section figcaption {
+    color: var(--whiteColor);
+    text-align: center;
+    font-size: 1rem;
+    margin-top: 0.6rem;
+  }
+
+  .vorher-nachher-card .divider {
+    display: none;
+  }
+
+  .vorher-nachher-images {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .vorher-nachher-images figure {
+    align-items: center;
+  }
+
+  .vorher-nachher-images img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 0.5rem;
+  }
+
+  /* KONTAKT */
+  .contact-section {
+    width: 100%;
+    max-width: none;
+    padding: 7rem 2rem;
+  }
+
+  .contact-content {
+    margin-top: 0;
+    width: min(100%, 760px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .contact-content h2 {
+    text-align: center;
+  }
+
+  .contact-content ul {
+    width: 100%;
+    max-width: 420px;
+    align-items: center;
+  }
+
+  .contact-content li {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+    transform: none;
+  }
+
+  .contact-content li:hover {
+    transform: none;
+  }
+
+  iframe {
+    width: 100%;
+    max-width: 760px;
+    height: 430px;
+  }
+
+  /* FOOTER */
+  .footer {
+    margin-left: 0;
+    padding: 4rem 2rem 2rem;
   }
 
   .footer-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    max-width: 100%;
-    gap: clamp(2rem, 4vw, 4rem);
+    max-width: 1120px;
+    margin: 0 auto;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
   }
 
+  .footer-column,
   .footer-company {
-    grid-column: 1 / -1;
-    max-width: none;
     border-bottom: none;
-    padding-bottom: 0;
-  }
-
-  .footer-company-desc {
-    position: relative;
-    width: 100%;
-    padding-bottom: clamp(0.8rem, 1.2vw, 1.1rem);
-    margin-bottom: clamp(0.8rem, 1.2vw, 1.1rem);
-  }
-
-  .footer-company-desc::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 1px;
-    background-color: rgba(0, 0, 0, 0.3);
-  }
-
-  .footer-column {
-    border-bottom: none;
-    border-right: 1px solid rgba(0, 0, 0, 0.1);
-    padding-right: clamp(1.5rem, 2vw, 2rem);
-    padding-top: clamp(1.5rem, 2vw, 2rem);
-  }
-
-  .footer-column:last-child {
-    border-right: none;
-  }
-
-  .navbar {
-    margin-left: 1.2rem;
-    margin-right: 0.8rem;
-    padding-bottom: 0.8rem;
-    padding-top: 0.6rem;
-    gap: 0;
-  }
-
-  .nav-link {
-    font-size: 0.8rem;
-  }
-
-  .nav-logo-img {
-    width: 50px;
-  }
-
-  .button1 {
-    padding: 0.48rem 1.2rem;
-    font-size: 0.8rem;
-  }
-}
-
-@media only screen and (min-width: 1440px) {
-  .products-content {
-    gap: clamp(2.5rem, 4vw, 3.5rem);
-  }
-
-  .gallery {
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: clamp(2rem, 4vw, 3rem);
-    padding: 0 clamp(3rem, 5vw, 5rem);
-  }
-
-  .home-section,
-  .überMich-section,
-  .contact-section {
-    gap: clamp(4rem, 6vw, 6rem);
-  }
-
-  .home-image {
-    max-width: 100%;
-    height: auto;
-  }
-
-  .überMich-section img {
-    aspect-ratio: 3/4;
   }
 }
