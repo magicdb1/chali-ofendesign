@@ -1231,7 +1231,6 @@ iframe {
   }
 }
 
-/* ===== LARGE DESKTOP: 1440px ===== */
 @media only screen and (min-width: 1440px) {
   .gallery {
     grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
