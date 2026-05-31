@@ -107,7 +107,6 @@ function navigateToHref(href) {
   window.location.assign(targetUrl.toString());
 }
 
-// Ensure cross-page hash links (e.g. ../index.html#contact-section) always navigate reliably on mobile.
 document.addEventListener("click", (event) => {
   const link = event.target.closest("a[href]");
   if (!link) return;
@@ -126,8 +125,8 @@ document.addEventListener("click", (event) => {
 
   const targetUrl = new URL(href, window.location.href);
   const samePageTarget =
-    normalizePath(targetUrl.pathname) === normalizePath(window.location.pathname) &&
-    !!targetUrl.hash;
+    normalizePath(targetUrl.pathname) ===
+      normalizePath(window.location.pathname) && !!targetUrl.hash;
 
   if (samePageTarget) return;
 
