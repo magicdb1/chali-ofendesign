@@ -3,76 +3,61 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Kleinspeicheröfen von Chäli Ofendesign. Kompakte Wohnraumfeuerungen mit großer Wärmespeicherung und individueller Beratung seit 1998." />
+    <meta name="description" content="Kleinspeicheröfen von Chäli Ofendesign. Kompakte Wohnraumfeuerungen mit grosser Wärmespeicherung und individueller Beratung seit 1998." />
     <title>Kleinspeicheröfen | Chäli Ofendesign</title>
+    <link rel="canonical" href="https://www.chaeli-ofendesign.ch/pages/kleinspeicherofen.html" />
     
     <!-- Open Graph Tags für Social Media -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Kleinspeicheröfen | Chäli Ofendesign" />
-    <meta property="og:description" content="Kompakte Kleinspeicheröfen mit großer Wärmespeicherung - individuell designt und handwerklich perfekt." />
-    <meta property="og:image" content="https://chali-ofendesign.ch/public/img/products/Kleinspeicherofen/20231027_164326.jpg" />
-    <meta property="og:url" content="https://chali-ofendesign.ch/kleinspeicherofen.html" />
+    <meta property="og:description" content="Kompakte Kleinspeicheröfen mit grosser Wärmespeicherung - individuell designt und handwerklich perfekt." />
+    <meta property="og:image" content="https://www.chaeli-ofendesign.ch/public/img/web/og-kleinspeicherofen.jpg" />
+    <meta property="og:url" content="https://www.chaeli-ofendesign.ch/pages/kleinspeicherofen.html" />
     <meta property="og:site_name" content="Chäli Ofendesign" />
     
-    <!-- Schema.org Product -->
+    <!-- Schema.org Service -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Product",
+      "@type": "Service",
       "name": "Kleinspeicheröfen",
-      "description": "Kompakte Kleinspeicheröfen mit großer Wärmespeicherung",
-      "image": "https://chali-ofendesign.ch/public/img/products/Kleinspeicherofen/20231027_164326.jpg",
-      "brand": {"@type": "Brand", "name": "Chäli Ofendesign"},
-      "offers": {
-        "@type": "AggregateOffer",
-        "priceCurrency": "CHF"
-      },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "bestRating": "5",
-        "worstRating": "1",
-        "ratingValue": "5"
-      }
+      "description": "Kompakte Kleinspeicheröfen mit grosser Wärmespeicherung",
+      "image": "https://www.chaeli-ofendesign.ch/public/img/web/og-kleinspeicherofen.jpg",
+      "brand": {"@type": "Brand", "name": "Chäli Ofendesign"}
     }
     </script>
     
-    <link rel="stylesheet" href="../css/product.css" />
-    <link rel="icon" href="../public/img/Chaelin1.jpg" type="image/jpeg" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=arrow_outward,call"
-    />
-    <link rel="canonical" href="https://chali-ofendesign.ch/pages/kleinspeicherofen.html" />
+    <link rel="stylesheet" href="../css/common.css?v=20261212" />
+    <link rel="stylesheet" href="../css/product.css?v=20261212" />
+    <link rel="icon" href="../public/img/web/favicon.png" type="image/png" />
   </head>
   <body class="no-scroll-reveal">
-    <!-- Skip Link für Keyboard Navigation und Screen Reader -->
-
     <!-- Loading Bar -->
     <div class="loading-bar" id="loadingBar"></div>
 
     <!-- Lightbox Modal -->
-    <div class="lightbox-modal" id="lightboxModal"role="dialog" aria-labelledby="lightbox-title" aria-modal="true">
-      <button class="lightbox-close" aria-label="Galerie schließen">&times;</button>
-      <img class="lightbox-image" id="lightboxImage" alt="Vergrößertes Bild" />
+    <div
+      class="lightbox-modal"
+      id="lightboxModal"
+      role="dialog"
+      aria-label="Bildergalerie"
+      aria-modal="true"
+    >
+      <button type="button" class="lightbox-close" aria-label="Galerie schliessen">
+        &times;
+      </button>
+      <img class="lightbox-image" id="lightboxImage" alt="Vergrössertes Bild" />
       <div class="lightbox-nav">
-        <button class="lightbox-prev" id="lightboxPrev">&#10094;</button>
-        <button class="lightbox-next" id="lightboxNext">&#10095;</button>
+        <button type="button" class="lightbox-prev" id="lightboxPrev" aria-label="Vorheriges Bild">&#10094;</button>
+        <button type="button" class="lightbox-next" id="lightboxNext" aria-label="Nächstes Bild">&#10095;</button>
       </div>
     </div>
 
     <header class="header">
-      <nav class="navbar">
+      <nav class="navbar" aria-label="Hauptnavigation">
         <a href="/#home-section" class="nav-logo">
-          <img src="../public/img/Chaelin1.jpg" alt="Chäli Ofendesign Logo" class="nav-logo-img"
-        loading="lazy" /></a>
-        <ul class="nav-menu">
+          <img src="../public/img/web/logo.webp" alt="Chäli Ofendesign Logo" class="nav-logo-img" width="150" height="114" /></a>
+        <ul class="nav-menu" id="nav-menu">
           <li class="nav-item">
             <a href="/#products-section" class="nav-link">Produkte</a>
           </li>
@@ -88,21 +73,27 @@
           <li class="nav-item nav-mobile-only">
             <a href="/#contact-section" class="nav-link button1">
               Kontakt
-              <span class="material-symbols-outlined"> arrow_outward </span>
+              <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z" /></svg>
             </a>
           </li>
         </ul>
         <div class="nav-actions">
           <a href="/#contact-section" class="nav-link button1">
               Kontakt
-              <span class="material-symbols-outlined"> arrow_outward </span>
+              <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z" /></svg>
             </a>
         </div>
-        <div class="hamburger">
+        <button
+          type="button"
+          class="hamburger"
+          aria-label="Menü"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+        >
           <span class="bar"></span>
           <span class="bar"></span>
           <span class="bar"></span>
-        </div>
+        </button>
       </nav>
     </header>
 
@@ -111,16 +102,15 @@
       class="kleinspeicherofen-section container dark-section"
     >
       <div class="kleinspeicherofen-content">
-        <h2>Kleinspeicheröfen</h2>
+        <h1>Kleinspeicheröfen</h1>
         <div class="divider"></div>
         <p>
           Viel Speichermasse und Strahlungswärme auf kleinstem Raum.
 Eigenkreation und Planung Kleinspeicherofen.
 Speicherhülle aus einheimischem Sandstein vom oberen Zürichsee, in Sichtmauerwerk oder verputzt.
-Feuerfester Kern, gemauert aus hochwärtigem Schamotte aus Lohn Kt. Schaffhausen.
-Vorgefertigt in der Werkstatt, das verkürzt die Aufbauzeit auf 3-4 Tage auf der Baustelle oder im Wohnraum
+Feuerfester Kern, gemauert aus hochwertigem Schamotte aus Lohn Kt. Schaffhausen.
+Vorgefertigt in der Werkstatt, das verkürzt die Aufbauzeit auf 3-4 Tage auf der Baustelle oder im Wohnraum.
         </p>
-        <div class="divider"></div>
         <div class="kleinspeicherofen-data">
           <h3>Daten:</h3>
           <ul>
@@ -135,7 +125,6 @@ Vorgefertigt in der Werkstatt, das verkürzt die Aufbauzeit auf 3-4 Tage auf der
             <li>Passender Einsatz in den Feuerraum zum grillieren oder backen</li>
           </ul>
         </div>
-        <div class="divider"></div>
       </div>
     </section>
 
@@ -143,26 +132,51 @@ Vorgefertigt in der Werkstatt, das verkürzt die Aufbauzeit auf 3-4 Tage auf der
       <h2>Galerie</h2>
       <div class="divider"></div>
       <div class="gallery">
-        <img src="../public/img/products/Kleinspeicherofen/20230516_155543.jpg"
-          alt="Kleinspeicherofen 20230516_155543"
+        <img
+          src="../public/img/web/kleinspeicherofen-01-800.webp"
+          data-full="../public/img/web/kleinspeicherofen-01.webp"
+          alt="Kleinspeicherofen aus Sandstein mit seitlichem Rauchrohr"
           class="gallery-image"
-          loading="lazy"  />
-        <img src="../public/img/products/Kleinspeicherofen/20231027_164326.jpg"
-          alt="Kleinspeicherofen 20231027_164326"
+          width="800"
+          height="1067"
+          loading="lazy"
+        />
+        <img
+          src="../public/img/web/kleinspeicherofen-02-800.webp"
+          data-full="../public/img/web/kleinspeicherofen-02.webp"
+          alt="Schmaler Kleinspeicherofen aus Sandstein mit Wärmefach"
           class="gallery-image"
-          loading="lazy"  />
-        <img src="../public/img/products/Kleinspeicherofen/20240323_175220.jpg"
-          alt="Kleinspeicherofen 20240323_175220"
+          width="800"
+          height="1267"
+          loading="lazy"
+        />
+        <img
+          src="../public/img/web/kleinspeicherofen-03-800.webp"
+          data-full="../public/img/web/kleinspeicherofen-03.webp"
+          alt="Kleinspeicherofen aus hellem Sandstein auf Tonplatten"
           class="gallery-image"
-          loading="lazy"  />
-        <img src="../public/img/products/Kleinspeicherofen/20240508_140114.jpg"
-          alt="Kleinspeicherofen 20240508_140114"
+          width="800"
+          height="1778"
+          loading="lazy"
+        />
+        <img
+          src="../public/img/web/kleinspeicherofen-04-800.webp"
+          data-full="../public/img/web/kleinspeicherofen-04.webp"
+          alt="Kleinspeicherofen aus dunklem Stein mit schwarzem Metallrahmen"
           class="gallery-image"
-          loading="lazy"  />
-        <img src="../public/img/products/Kleinspeicherofen/20251217_163602.jpg"
-          alt="Kleinspeicherofen 20251217_163602"
+          width="800"
+          height="1778"
+          loading="lazy"
+        />
+        <img
+          src="../public/img/web/kleinspeicherofen-05-800.webp"
+          data-full="../public/img/web/kleinspeicherofen-05.webp"
+          alt="Weiss verputzter Kleinspeicherofen neben einer Holzbank"
           class="gallery-image"
-          loading="lazy"  /></div>
+          width="800"
+          height="1067"
+          loading="lazy"
+        /></div>
     </section>
 
     <section id="contact-section" class="contact-section container dark-section">
@@ -173,6 +187,7 @@ Vorgefertigt in der Werkstatt, das verkürzt die Aufbauzeit auf 3-4 Tage auf der
           <li>
             <svg
               xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
               height="24px"
               viewBox="0 -960 960 960"
               width="24px"
@@ -188,6 +203,7 @@ Vorgefertigt in der Werkstatt, das verkürzt die Aufbauzeit auf 3-4 Tage auf der
           <li>
             <svg
               xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
               height="24px"
               viewBox="0 -960 960 960"
               width="24px"
@@ -200,16 +216,12 @@ Vorgefertigt in der Werkstatt, das verkürzt die Aufbauzeit auf 3-4 Tage auf der
             <a href="tel:+41554221330">055 422 13 30</a>
           </li>
         </ul>
-        <div class="divider"></div>
-        <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10860.549489135328!2d8.773176577924497!3d47.11597922172616!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x479ab4b445b7755d%3A0x29454d56e471e87!2sGrosserstrasse%2042%2C%208841%20Gross%20SZ!5e0!3m2!1sde!2sch!4v1739622031325!5m2!1sde!2sch"
-          width="600"
-          height="450"
-          style="border: 0"
-          allowfullscreen=""
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-        ></iframe>
+        <div class="map-consent" data-map-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10860.549489135328!2d8.773176577924497!3d47.11597922172616!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x479ab4b445b7755d%3A0x29454d56e471e87!2sGrosserstrasse%2042%2C%208841%20Gross%20SZ!5e0!3m2!1sde!2sch!4v1739622031325!5m2!1sde!2sch">
+          <p>
+            Beim Anzeigen der Karte werden Daten an Google übertragen.
+          </p>
+          <button type="button" class="button1 map-button">Karte anzeigen</button>
+        </div>
       </div>
     </section>
 
@@ -270,17 +282,13 @@ Vorgefertigt in der Werkstatt, das verkürzt die Aufbauzeit auf 3-4 Tage auf der
         </div>
       </div>
 
-      <div class="footer-divider"></div>
-
       <div class="footer-bottom">
         <p>&copy; 2026 Chäli Ofendesign. Alle Rechte vorbehalten.</p>
       </div>
     </footer>
 
-    <script src="../js/script.js?v=20260501-iosfix8"></script>
+    <script src="../js/script.js?v=20261212"></script>
     <script defer src="/_vercel/insights/script.js"></script>
     <script defer src="/_vercel/speed-insights/script.js"></script>
 </body>
-</html>
-  </body>
 </html>

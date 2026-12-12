@@ -8,6 +8,7 @@
       content="Backöfen und Feuerstellen von Chäli Ofendesign. Hochwertige Wohnraumfeuerungen mit individueller Beratung und handwerklicher Perfektion seit 1998."
     />
     <title>Backöfen & Feuerstellen | Chäli Ofendesign</title>
+    <link rel="canonical" href="https://www.chaeli-ofendesign.ch/pages/backofen-feuerstelle.html" />
 
     <!-- Open Graph Tags für Social Media -->
     <meta property="og:type" content="website" />
@@ -21,56 +22,31 @@
     />
     <meta
       property="og:image"
-      content="https://chali-ofendesign.ch/public/img/products/Backofen Feuerstelle/20181219_103521.jpg"
+      content="https://www.chaeli-ofendesign.ch/public/img/web/og-backofen.jpg"
     />
     <meta
       property="og:url"
-      content="https://chali-ofendesign.ch/backofen-feuerstelle.html"
+      content="https://www.chaeli-ofendesign.ch/pages/backofen-feuerstelle.html"
     />
     <meta property="og:site_name" content="Chäli Ofendesign" />
 
-    <!-- Schema.org Product -->
+    <!-- Schema.org Service -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Product",
+        "@type": "Service",
         "name": "Backöfen & Feuerstellen",
         "description": "Hochwertige Backöfen und Feuerstellen mit individueller Beratung",
-        "image": "https://chali-ofendesign.ch/public/img/products/Backofen Feuerstelle/20181219_103521.jpg",
-        "brand": { "@type": "Brand", "name": "Chäli Ofendesign" },
-        "offers": {
-          "@type": "AggregateOffer",
-          "priceCurrency": "CHF"
-        },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "bestRating": "5",
-          "worstRating": "1",
-          "ratingValue": "5"
-        }
+        "image": "https://www.chaeli-ofendesign.ch/public/img/web/og-backofen.jpg",
+        "brand": { "@type": "Brand", "name": "Chäli Ofendesign" }
       }
     </script>
 
-    <link rel="stylesheet" href="../css/product.css" />
-    <link rel="icon" href="../public/img/Chaelin1.jpg" type="image/jpeg" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=arrow_outward,call"
-    />
-    <link
-      rel="canonical"
-      href="https://chali-ofendesign.ch/pages/backofen-feuerstelle.html"
-    />
+    <link rel="stylesheet" href="../css/common.css?v=20261212" />
+    <link rel="stylesheet" href="../css/product.css?v=20261212" />
+    <link rel="icon" href="../public/img/web/favicon.png" type="image/png" />
   </head>
   <body class="no-scroll-reveal">
-    <!-- Skip Link für Keyboard Navigation und Screen Reader -->
     <!-- Loading Bar -->
     <div class="loading-bar" id="loadingBar"></div>
 
@@ -79,30 +55,25 @@
       class="lightbox-modal"
       id="lightboxModal"
       role="dialog"
-      aria-labelledby="lightbox-title"
+      aria-label="Bildergalerie"
       aria-modal="true"
     >
-      <button class="lightbox-close" aria-label="Galerie schließen">
+      <button type="button" class="lightbox-close" aria-label="Galerie schliessen">
         &times;
       </button>
-      <img class="lightbox-image" id="lightboxImage" alt="Vergrößertes Bild" />
+      <img class="lightbox-image" id="lightboxImage" alt="Vergrössertes Bild" />
       <div class="lightbox-nav">
-        <button class="lightbox-prev" id="lightboxPrev">&#10094;</button>
-        <button class="lightbox-next" id="lightboxNext">&#10095;</button>
+        <button type="button" class="lightbox-prev" id="lightboxPrev" aria-label="Vorheriges Bild">&#10094;</button>
+        <button type="button" class="lightbox-next" id="lightboxNext" aria-label="Nächstes Bild">&#10095;</button>
       </div>
     </div>
 
     <header class="header">
-      <nav class="navbar">
+      <nav class="navbar" aria-label="Hauptnavigation">
         <a href="/#home-section" class="nav-logo">
-          <img
-            src="../public/img/Chaelin1.jpg"
-            alt="Chäli Ofendesign Logo"
-            class="nav-logo-img"
-            loading="lazy"
-          />
+          <img src="../public/img/web/logo.webp" alt="Chäli Ofendesign Logo" class="nav-logo-img" width="150" height="114" />
         </a>
-        <ul class="nav-menu">
+        <ul class="nav-menu" id="nav-menu">
           <li class="nav-item">
             <a href="/#products-section" class="nav-link">Produkte</a>
           </li>
@@ -121,21 +92,27 @@
           <li class="nav-item nav-mobile-only">
             <a href="/#contact-section" class="nav-link button1">
               Kontakt
-              <span class="material-symbols-outlined"> arrow_outward </span>
+              <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z" /></svg>
             </a>
           </li>
         </ul>
         <div class="nav-actions">
           <a href="/#contact-section" class="nav-link button1">
             Kontakt
-            <span class="material-symbols-outlined"> arrow_outward </span>
+            <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z" /></svg>
           </a>
         </div>
-        <div class="hamburger">
+        <button
+          type="button"
+          class="hamburger"
+          aria-label="Menü"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+        >
           <span class="bar"></span>
           <span class="bar"></span>
           <span class="bar"></span>
-        </div>
+        </button>
       </nav>
     </header>
 
@@ -144,15 +121,14 @@
       class="backofen-feuerstelle-section container dark-section"
     >
       <div class="backofen-feuerstelle-content">
-        <h2>Backöfen & Feuerstellen</h2>
+        <h1>Backöfen & Feuerstellen</h1>
         <div class="divider"></div>
         <p>
-          Backöfen und Feuerstellen verleihen Ihrem Außenbereich oder Wohnraum
+          Backöfen und Feuerstellen verleihen Ihrem Aussenbereich oder Wohnraum
           Charakter und Funktionalität. Ich baue langlebige, traditionelle und
           moderne Lösungen nach Ihren Wünschen – für gesellige Stunden und
           kulinarische Genüsse.
         </p>
-        <div class="divider"></div>
       </div>
     </section>
 
@@ -161,57 +137,84 @@
       <div class="divider"></div>
       <div class="gallery">
         <img
-          src="../public/img/products/Backofen Feuerstelle/20140526_164310.jpg"
-          alt="Backofen Feuerstelle 20140526_164310"
+          src="../public/img/web/backofen-feuerstelle-01-800.webp"
+          data-full="../public/img/web/backofen-feuerstelle-01.webp"
+          alt="Weisse Feuerstelle mit Betonbank auf einem gedeckten Sitzplatz"
           class="gallery-image"
+          width="800"
+          height="1067"
           loading="lazy"
         />
         <img
-          src="../public/img/products/Backofen Feuerstelle/20180115_152848.jpg"
-          alt="Backofen Feuerstelle 20180115_152848"
+          src="../public/img/web/backofen-feuerstelle-02-800.webp"
+          data-full="../public/img/web/backofen-feuerstelle-02.webp"
+          alt="Gemauerter Gartenbackofen mit Schindeldach und Ablage"
           class="gallery-image"
+          width="800"
+          height="1067"
           loading="lazy"
         />
         <img
-          src="../public/img/products/Backofen Feuerstelle/20181219_103521.jpg"
-          alt="Backofen Feuerstelle 20181219_103521"
+          src="../public/img/web/backofen-feuerstelle-03-800.webp"
+          data-full="../public/img/web/backofen-feuerstelle-03.webp"
+          alt="Weisser Holzbackofen mit Holzfach neben einem Speicherofen"
           class="gallery-image"
+          width="800"
+          height="1067"
           loading="lazy"
         />
         <img
-          src="../public/img/products/Backofen Feuerstelle/20181219_110400.jpg"
-          alt="Backofen Feuerstelle 20181219_110400"
+          src="../public/img/web/backofen-feuerstelle-04-800.webp"
+          data-full="../public/img/web/backofen-feuerstelle-04.webp"
+          alt="Feuerstelle aus dunklem Stein mit Holzlager auf einer Terrasse"
           class="gallery-image"
+          width="800"
+          height="1067"
           loading="lazy"
         />
         <img
-          src="../public/img/products/Backofen Feuerstelle/20210712_153433.jpg"
-          alt="Backofen Feuerstelle 20210712_153433"
+          src="../public/img/web/backofen-feuerstelle-05-800.webp"
+          data-full="../public/img/web/backofen-feuerstelle-05.webp"
+          alt="Gartenfeuerstelle aus Beton mit langer Ablage"
           class="gallery-image"
+          width="800"
+          height="1067"
           loading="lazy"
         />
         <img
-          src="../public/img/products/Backofen Feuerstelle/Backofen Feuerstelle.jpg"
-          alt="Backofen Feuerstelle"
+          src="../public/img/web/backofen-feuerstelle-06-800.webp"
+          data-full="../public/img/web/backofen-feuerstelle-06.webp"
+          alt="Offene Feuerstelle und Holzbackofen nebeneinander in einem Wintergarten"
           class="gallery-image"
+          width="800"
+          height="600"
           loading="lazy"
         />
         <img
-          src="../public/img/products/Backofen Feuerstelle/Juni2_08 004.jpg"
-          alt="Backofen Feuerstelle Juni2_08 004"
+          src="../public/img/web/backofen-feuerstelle-07-800.webp"
+          data-full="../public/img/web/backofen-feuerstelle-07.webp"
+          alt="Gartenküche mit rotem Backofen und Grill aus Backstein am Pool"
           class="gallery-image"
+          width="800"
+          height="600"
           loading="lazy"
         />
         <img
-          src="../public/img/products/Backofen Feuerstelle/SchönbMarkus 059.jpg"
-          alt="Backofen Feuerstelle SchönbMarkus 059"
+          src="../public/img/web/backofen-feuerstelle-08-800.webp"
+          data-full="../public/img/web/backofen-feuerstelle-08.webp"
+          alt="Runder, weisser Gartenbackofen mit Natursteinsockel"
           class="gallery-image"
+          width="800"
+          height="1202"
           loading="lazy"
         />
         <img
-          src="../public/img/products/Backofen Feuerstelle/christian Kälin.png"
-          alt="Backofen Feuerstelle christian Kälin"
+          src="../public/img/web/backofen-feuerstelle-09-800.webp"
+          data-full="../public/img/web/backofen-feuerstelle-09.webp"
+          alt="Weisse Feuerstelle mit Holzbackofen unter einem Vordach"
           class="gallery-image"
+          width="800"
+          height="1120"
           loading="lazy"
         />
       </div>
@@ -228,6 +231,7 @@
           <li>
             <svg
               xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
               height="24px"
               viewBox="0 -960 960 960"
               width="24px"
@@ -243,6 +247,7 @@
           <li>
             <svg
               xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
               height="24px"
               viewBox="0 -960 960 960"
               width="24px"
@@ -255,16 +260,12 @@
             <a href="tel:+41554221330">055 422 13 30</a>
           </li>
         </ul>
-        <div class="divider"></div>
-        <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10860.549489135328!2d8.773176577924497!3d47.11597922172616!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x479ab4b445b7755d%3A0x29454d56e471e87!2sGrosserstrasse%2042%2C%208841%20Gross%20SZ!5e0!3m2!1sde!2sch!4v1739622031325!5m2!1sde!2sch"
-          width="600"
-          height="450"
-          style="border: 0"
-          allowfullscreen=""
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-        ></iframe>
+        <div class="map-consent" data-map-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10860.549489135328!2d8.773176577924497!3d47.11597922172616!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x479ab4b445b7755d%3A0x29454d56e471e87!2sGrosserstrasse%2042%2C%208841%20Gross%20SZ!5e0!3m2!1sde!2sch!4v1739622031325!5m2!1sde!2sch">
+          <p>
+            Beim Anzeigen der Karte werden Daten an Google übertragen.
+          </p>
+          <button type="button" class="button1 map-button">Karte anzeigen</button>
+        </div>
       </div>
     </section>
 
@@ -325,14 +326,12 @@
         </div>
       </div>
 
-      <div class="footer-divider"></div>
-
       <div class="footer-bottom">
         <p>&copy; 2026 Chäli Ofendesign. Alle Rechte vorbehalten.</p>
       </div>
     </footer>
 
-    <script src="../js/script.js?v=20260501-iosfix8"></script>
+    <script src="../js/script.js?v=20261212"></script>
     <script defer src="/_vercel/insights/script.js"></script>
     <script defer src="/_vercel/speed-insights/script.js"></script>
   </body>

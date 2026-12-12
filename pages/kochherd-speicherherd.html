@@ -8,6 +8,7 @@
       content="Kochherde und Speicherherde von Chäli Ofendesign. Hochwertige Wohnraumfeuerungen mit individueller Beratung und handwerklicher Perfektion seit 1998."
     />
     <title>Kochherd & Speicherherd | Chäli Ofendesign</title>
+    <link rel="canonical" href="https://www.chaeli-ofendesign.ch/pages/kochherd-speicherherd.html" />
 
     <!-- Open Graph Tags für Social Media -->
     <meta property="og:type" content="website" />
@@ -21,56 +22,31 @@
     />
     <meta
       property="og:image"
-      content="https://chali-ofendesign.ch/public/img/products/Holzkochherd  Speicherherd/20230727_132004.jpg"
+      content="https://www.chaeli-ofendesign.ch/public/img/web/og-kochherd.jpg"
     />
     <meta
       property="og:url"
-      content="https://chali-ofendesign.ch/kochherd-speicherherd.html"
+      content="https://www.chaeli-ofendesign.ch/pages/kochherd-speicherherd.html"
     />
     <meta property="og:site_name" content="Chäli Ofendesign" />
 
-    <!-- Schema.org Product -->
+    <!-- Schema.org Service -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Product",
+        "@type": "Service",
         "name": "Kochherd & Speicherherd",
         "description": "Hochwertige Kochherde und Speicherherde mit individueller Beratung",
-        "image": "https://chali-ofendesign.ch/public/img/products/Holzkochherd  Speicherherd/20230727_132004.jpg",
-        "brand": { "@type": "Brand", "name": "Chäli Ofendesign" },
-        "offers": {
-          "@type": "AggregateOffer",
-          "priceCurrency": "CHF"
-        },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "bestRating": "5",
-          "worstRating": "1",
-          "ratingValue": "5"
-        }
+        "image": "https://www.chaeli-ofendesign.ch/public/img/web/og-kochherd.jpg",
+        "brand": { "@type": "Brand", "name": "Chäli Ofendesign" }
       }
     </script>
 
-    <link rel="stylesheet" href="../css/product.css" />
-    <link rel="icon" href="../public/img/Chaelin1.jpg" type="image/jpeg" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=arrow_outward,call"
-    />
-    <link
-      rel="canonical"
-      href="https://chali-ofendesign.ch/pages/kochherd-speicherherd.html"
-    />
+    <link rel="stylesheet" href="../css/common.css?v=20261212" />
+    <link rel="stylesheet" href="../css/product.css?v=20261212" />
+    <link rel="icon" href="../public/img/web/favicon.png" type="image/png" />
   </head>
   <body class="no-scroll-reveal">
-    <!-- Skip Link für Keyboard Navigation und Screen Reader -->
     <!-- Loading Bar -->
     <div class="loading-bar" id="loadingBar"></div>
 
@@ -79,30 +55,25 @@
       class="lightbox-modal"
       id="lightboxModal"
       role="dialog"
-      aria-labelledby="lightbox-title"
+      aria-label="Bildergalerie"
       aria-modal="true"
     >
-      <button class="lightbox-close" aria-label="Galerie schließen">
+      <button type="button" class="lightbox-close" aria-label="Galerie schliessen">
         &times;
       </button>
-      <img class="lightbox-image" id="lightboxImage" alt="Vergrößertes Bild" />
+      <img class="lightbox-image" id="lightboxImage" alt="Vergrössertes Bild" />
       <div class="lightbox-nav">
-        <button class="lightbox-prev" id="lightboxPrev">&#10094;</button>
-        <button class="lightbox-next" id="lightboxNext">&#10095;</button>
+        <button type="button" class="lightbox-prev" id="lightboxPrev" aria-label="Vorheriges Bild">&#10094;</button>
+        <button type="button" class="lightbox-next" id="lightboxNext" aria-label="Nächstes Bild">&#10095;</button>
       </div>
     </div>
 
     <header class="header">
-      <nav class="navbar">
+      <nav class="navbar" aria-label="Hauptnavigation">
         <a href="/#home-section" class="nav-logo">
-          <img
-            src="../public/img/Chaelin1.jpg"
-            alt="Chäli Ofendesign Logo"
-            class="nav-logo-img"
-            loading="lazy"
-          />
+          <img src="../public/img/web/logo.webp" alt="Chäli Ofendesign Logo" class="nav-logo-img" width="150" height="114" />
         </a>
-        <ul class="nav-menu">
+        <ul class="nav-menu" id="nav-menu">
           <li class="nav-item">
             <a href="/#products-section" class="nav-link">Produkte</a>
           </li>
@@ -120,21 +91,27 @@
           <li class="nav-item nav-mobile-only">
             <a href="/#contact-section" class="nav-link button1">
               Kontakt
-              <span class="material-symbols-outlined"> arrow_outward </span>
+              <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z" /></svg>
             </a>
           </li>
         </ul>
         <div class="nav-actions">
           <a href="/#contact-section" class="nav-link button1">
             Kontakt
-            <span class="material-symbols-outlined"> arrow_outward </span>
+            <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z" /></svg>
           </a>
         </div>
-        <div class="hamburger">
+        <button
+          type="button"
+          class="hamburger"
+          aria-label="Menü"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+        >
           <span class="bar"></span>
           <span class="bar"></span>
           <span class="bar"></span>
-        </div>
+        </button>
       </nav>
     </header>
 
@@ -143,7 +120,7 @@
       class="kochherd-speicherherd-section container dark-section"
     >
       <div class="kochherd-speicherherd-content">
-        <h2>Kochherd & Speicherherd</h2>
+        <h1>Kochherd & Speicherherd</h1>
         <div class="divider"></div>
         <p>
           Kochherde und Speicherherde verbinden rustikalen Charme mit moderner
@@ -151,7 +128,6 @@
           traditionelles Kochen. Ich baue diese wertvollen Stücke nach Ihren
           Vorstellungen – langlebig und wunderschön.
         </p>
-        <div class="divider"></div>
       </div>
     </section>
 
@@ -160,51 +136,75 @@
       <div class="divider"></div>
       <div class="gallery">
         <img
-          src="../public/img/products/Holzkochherd  Speicherherd/08_Rombüelstrasse_06-12-24_klein.jpg"
-          alt="Kochherd Speicherherd 08_Rombüelstrasse"
+          src="../public/img/web/kochherd-01-800.webp"
+          data-full="../public/img/web/kochherd-01.webp"
+          alt="Kochplatte auf einem Speicherherd mit blauen Reliefkacheln"
           class="gallery-image"
+          width="800"
+          height="1199"
           loading="lazy"
         />
         <img
-          src="../public/img/products/Holzkochherd  Speicherherd/20190621_152254.jpg"
-          alt="Kochherd Speicherherd 20190621_152254"
+          src="../public/img/web/kochherd-02-800.webp"
+          data-full="../public/img/web/kochherd-02.webp"
+          alt="Schwarzer Holzkochherd mit gemauertem Speicher in einer Wohnküche"
           class="gallery-image"
+          width="800"
+          height="1067"
           loading="lazy"
         />
         <img
-          src="../public/img/products/Holzkochherd  Speicherherd/20210712_104627.jpg"
-          alt="Kochherd Speicherherd 20210712_104627"
+          src="../public/img/web/kochherd-03-800.webp"
+          data-full="../public/img/web/kochherd-03.webp"
+          alt="Roter Herd in einer Küche neben einem braunen Kachelofen"
           class="gallery-image"
+          width="800"
+          height="1067"
           loading="lazy"
         />
         <img
-          src="../public/img/products/Holzkochherd  Speicherherd/20230727_132004.jpg"
-          alt="Kochherd Speicherherd 20230727_132004"
+          src="../public/img/web/kochherd-04-800.webp"
+          data-full="../public/img/web/kochherd-04.webp"
+          alt="Speicherherd aus dunklem Stein mit Sichtfenster und Kochplatte"
           class="gallery-image"
+          width="800"
+          height="1067"
           loading="lazy"
         />
         <img
-          src="../public/img/products/Holzkochherd  Speicherherd/20230810_144125.jpg"
-          alt="Kochherd Speicherherd 20230810_144125"
+          src="../public/img/web/kochherd-05-800.webp"
+          data-full="../public/img/web/kochherd-05.webp"
+          alt="Schwarzer Kochherd mit kleinem Sichtfenster vor einer weissen Wand"
           class="gallery-image"
+          width="800"
+          height="1067"
           loading="lazy"
         />
         <img
-          src="../public/img/products/Holzkochherd  Speicherherd/August 10 019.jpg"
-          alt="Kochherd Speicherherd August 10 019"
+          src="../public/img/web/kochherd-06-800.webp"
+          data-full="../public/img/web/kochherd-06.webp"
+          alt="Roter Holzkochherd mit hellem Kachelaufbau"
           class="gallery-image"
+          width="800"
+          height="1067"
           loading="lazy"
         />
         <img
-          src="../public/img/products/Holzkochherd  Speicherherd/Gisler 2.JPG"
-          alt="Kochherd Speicherherd Gisler 2"
+          src="../public/img/web/kochherd-07-800.webp"
+          data-full="../public/img/web/kochherd-07.webp"
+          alt="Gemauerter Speicherherd mit Kochplatte und weissem Anbau"
           class="gallery-image"
+          width="800"
+          height="600"
           loading="lazy"
         />
         <img
-          src="../public/img/products/Holzkochherd  Speicherherd/Pünter Sulzelweg 004.JPG"
-          alt="Kochherd Speicherherd Pünter Sulzelweg 004"
+          src="../public/img/web/kochherd-08-800.webp"
+          data-full="../public/img/web/kochherd-08.webp"
+          alt="Schwarzer Holzkochherd mit seitlichem Holzfach"
           class="gallery-image"
+          width="800"
+          height="1067"
           loading="lazy"
         />
       </div>
@@ -221,6 +221,7 @@
           <li>
             <svg
               xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
               height="24px"
               viewBox="0 -960 960 960"
               width="24px"
@@ -236,6 +237,7 @@
           <li>
             <svg
               xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
               height="24px"
               viewBox="0 -960 960 960"
               width="24px"
@@ -248,16 +250,12 @@
             <a href="tel:+41554221330">055 422 13 30</a>
           </li>
         </ul>
-        <div class="divider"></div>
-        <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10860.549489135328!2d8.773176577924497!3d47.11597922172616!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x479ab4b445b7755d%3A0x29454d56e471e87!2sGrosserstrasse%2042%2C%208841%20Gross%20SZ!5e0!3m2!1sde!2sch!4v1739622031325!5m2!1sde!2sch"
-          width="600"
-          height="450"
-          style="border: 0"
-          allowfullscreen=""
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-        ></iframe>
+        <div class="map-consent" data-map-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10860.549489135328!2d8.773176577924497!3d47.11597922172616!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x479ab4b445b7755d%3A0x29454d56e471e87!2sGrosserstrasse%2042%2C%208841%20Gross%20SZ!5e0!3m2!1sde!2sch!4v1739622031325!5m2!1sde!2sch">
+          <p>
+            Beim Anzeigen der Karte werden Daten an Google übertragen.
+          </p>
+          <button type="button" class="button1 map-button">Karte anzeigen</button>
+        </div>
       </div>
     </section>
 
@@ -318,14 +316,12 @@
         </div>
       </div>
 
-      <div class="footer-divider"></div>
-
       <div class="footer-bottom">
         <p>&copy; 2026 Chäli Ofendesign. Alle Rechte vorbehalten.</p>
       </div>
     </footer>
 
-    <script src="../js/script.js?v=20260501-iosfix8"></script>
+    <script src="../js/script.js?v=20261212"></script>
     <script defer src="/_vercel/insights/script.js"></script>
     <script defer src="/_vercel/speed-insights/script.js"></script>
   </body>

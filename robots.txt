@@ -4,7 +4,7 @@ User-agent: *
 Allow: /
 
 # Sitemap Location
-Sitemap: https://chali-ofendesign.ch/sitemap.xml
+Sitemap: https://www.chaeli-ofendesign.ch/sitemap.xml
 
 # Crawl delays (optional - für Ressourcenschonung)
 Crawl-delay: 1

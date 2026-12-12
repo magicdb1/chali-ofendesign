@@ -1,0 +1,4 @@
+# Originalfotos bleiben im Repo, werden aber nicht veröffentlicht.
+# Die Website verwendet nur die verkleinerten Bilder in public/img/web.
+public/img/products
+public/img/*.*

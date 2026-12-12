@@ -5,20 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Chäli Ofendesign - hochwertige Wohnraumfeuerungen, Speicheröfen und individuelle Ofenbaukunst seit 1998. Persönliche Beratung und erstklassige Handwerkskunst." />
     <title>Chäli Ofendesign</title>
+    <link rel="canonical" href="https://www.chaeli-ofendesign.ch/" />
     
     
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Chäli Ofendesign | Speicheröfen & Kachelöfen" />
     <meta property="og:description" content="Hochwertige Wohnraumfeuerungen und Speicheröfen seit 1998. Individuelle Beratung, erstklassige Ofenbaukunst." />
-    <meta property="og:image" content="https://chali-ofendesign.ch/public/img/Chaelin1.jpg" />
-    <meta property="og:url" content="https://chali-ofendesign.ch/" />
+    <meta property="og:image" content="https://www.chaeli-ofendesign.ch/public/img/web/og-home.jpg" />
+    <meta property="og:url" content="https://www.chaeli-ofendesign.ch/" />
     <meta property="og:site_name" content="Chäli Ofendesign" />
     
    
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Chäli Ofendesign | Speicheröfen & Kachelöfen" />
     <meta name="twitter:description" content="Hochwertige Wohnraumfeuerungen und Speicheröfen seit 1998" />
-    <meta name="twitter:image" content="https://chali-ofendesign.ch/public/img/Chaelin1.jpg" />
+    <meta name="twitter:image" content="https://www.chaeli-ofendesign.ch/public/img/web/og-home.jpg" />
     
     
     <script type="application/ld+json">
@@ -26,9 +27,9 @@
       "@context": "https://schema.org",
       "@type": "LocalBusiness",
       "name": "Chäli Ofendesign",
-      "image": "https://chali-ofendesign.ch/public/img/Chaelin1.jpg",
+      "image": "https://www.chaeli-ofendesign.ch/public/img/web/og-home.jpg",
       "description": "Hochwertige Wohnraumfeuerungen und individuelle Speicheröfen seit 1998",
-      "url": "https://chali-ofendesign.ch",
+      "url": "https://www.chaeli-ofendesign.ch/",
       "telephone": "+41554221330",
       "email": "chaeliofen@bluewin.ch",
       "address": {
@@ -44,42 +45,39 @@
     }
     </script>
     
-    <link rel="stylesheet" href="css/style.css?v=20260501-padding-bottom" />
-    <link rel="icon" href="public/img/Chaelin1.jpg" type="image/jpeg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=arrow_outward"
-    />
+    <link rel="stylesheet" href="css/common.css?v=20261212" />
+    <link rel="stylesheet" href="css/style.css?v=20261212" />
+    <link rel="icon" href="public/img/web/favicon.png" type="image/png" />
 
-    <link
-      href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap"
-      rel="stylesheet"
-    />
 
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   </head>
   <body class="no-scroll-reveal">
     <!-- Loading Bar -->
     <div class="loading-bar" id="loadingBar"></div>
 
     <!-- Lightbox Modal -->
-    <div class="lightbox-modal" id="lightboxModal">
-      <span class="lightbox-close">&times;</span>
-      <img class="lightbox-image" id="lightboxImage" alt="Vergrößertes Bild" />
+    <div
+      class="lightbox-modal"
+      id="lightboxModal"
+      role="dialog"
+      aria-label="Bildergalerie"
+      aria-modal="true"
+    >
+      <button type="button" class="lightbox-close" aria-label="Galerie schliessen">
+        &times;
+      </button>
+      <img class="lightbox-image" id="lightboxImage" alt="Vergrössertes Bild" />
       <div class="lightbox-nav">
-        <button class="lightbox-prev" id="lightboxPrev">&#10094;</button>
-        <button class="lightbox-next" id="lightboxNext">&#10095;</button>
+        <button type="button" class="lightbox-prev" id="lightboxPrev" aria-label="Vorheriges Bild">&#10094;</button>
+        <button type="button" class="lightbox-next" id="lightboxNext" aria-label="Nächstes Bild">&#10095;</button>
       </div>
     </div>
 
     <header class="header">
-      <nav class="navbar">
+      <nav class="navbar" aria-label="Hauptnavigation">
         <a href="index.html#home-section" class="nav-logo">
-          <img src="public/img/Chaelin1.jpg" alt="Chäli Ofendesign Logo" class="nav-logo-img"
-        /></a>
-        <ul class="nav-menu">
+          <img src="public/img/web/logo.webp" alt="Chäli Ofendesign Logo" class="nav-logo-img" width="150" height="114" /></a>
+        <ul class="nav-menu" id="nav-menu">
           <li class="nav-item">
             <a href="#products-section" class="nav-link">Produkte</a>
           </li>
@@ -95,24 +93,29 @@
           <li class="nav-item nav-mobile-only">
             <a href="#contact-section" class="nav-link button1">
               Kontakt
-              <span class="material-symbols-outlined"> arrow_outward </span>
+              <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z" /></svg>
             </a>
           </li>
         </ul>
         <div class="nav-actions">
           <a href="#contact-section" class="nav-link button1">
               Kontakt
-              <span class="material-symbols-outlined"> arrow_outward </span>
+              <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z" /></svg>
             </a>
         </div>
-        <div class="hamburger">
+        <button
+          type="button"
+          class="hamburger"
+          aria-label="Menü"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+        >
           <span class="bar"></span>
           <span class="bar"></span>
           <span class="bar"></span>
-        </div>
+        </button>
       </nav>
     </header>
-   <!-- Home Section -->
     <!-- Home Section -->
     <section id="home-section" class="home-section container dark-section">
       <div class="home-content">
@@ -123,15 +126,21 @@
           und individuelle Speicheröfen. Von der ersten Idee bis zur fertigen
           Umsetzung kommt alles aus einer Hand.
         </p>
-        <div class="divider"></div>
-        <a href="#contact-section">
-          <button class="button1">
-            Kontakt
-            <span class="material-symbols-outlined"> arrow_outward </span>
-          </button>
+        <a href="#contact-section" class="button1">
+          Kontakt
+          <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z" /></svg>
         </a>
       </div>
-      <img src="public/img/Birchler-Steiner 1.jpg" alt="Chäli Ofendesign - Ofen Referenzprojekt" class="home-image" />
+      <img
+        src="public/img/web/hero-800.webp"
+        srcset="public/img/web/hero-800.webp 800w, public/img/web/hero.webp 1600w"
+        sizes="(min-width: 1024px) 560px, 100vw"
+        alt="Speicherofen aus Sandstein mit breiter Sitzbank und brennendem Feuer"
+        class="home-image"
+        width="800"
+        height="534"
+        fetchpriority="high"
+      />
     </section>
     <!-- Products Section -->
     <section id="products-section" class="products-section container">
@@ -141,86 +150,90 @@
           <div class="divider"></div>
           <p>
             Egal ob Neubau, Umbau oder Renovierung, ich erstelle gemeinsam mit
-            Ihnen die ideale Wohnraumbefeuerung. Ist eine Reparatur oder
+            Ihnen die ideale Wohnraumfeuerung. Ist eine Reparatur oder
             ein Service an einer bestehenden Anlage nötig? Gerne komme ich
             vorbei und bespreche mit Ihnen.
-            <div class="divider"></div>
           </p>
           
         </div>
         <div class="products dark-section">
           <h3>Speicheröfen / Kachelöfen</h3>
-          <div class="divider"></div>
           <img
-            src="public/img/products/Speicherofen/IMG-20250225-WA0011.jpg"
+            src="public/img/web/speicherofen-09-800.webp"
+            data-full="public/img/web/speicherofen-09.webp"
             alt="Speicherofen von Chäli Ofendesign"
             class="gallery-image"
-           
+            width="800"
+            height="1067"
+            loading="lazy"
           />
-          <a href="pages/speicheröfenKachelöfen.html">
-            <button class="button1">
-              Mehr erfahren
-              <span class="material-symbols-outlined"> arrow_outward </span>
-            </button>
+          <a href="pages/speicheröfenKachelöfen.html" class="button1">
+            Mehr erfahren
+            <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z" /></svg>
           </a>
         </div>
         <div class="products light-section">
           <h3>Cheminée</h3>
-          <div class="divider"></div>
-          <img src="public/img/products/Cheminée/Bergholz.jpg?v=20260501" alt="Cheminée von Chäli Ofendesign" class="gallery-image" />
-          <a href="pages/cheminée.html">
-            <button class="button1">
-              Mehr erfahren
-              <span class="material-symbols-outlined"> arrow_outward </span>
-            </button>
+          <img
+            src="public/img/web/cheminee-06-800.webp"
+            data-full="public/img/web/cheminee-06.webp"
+            alt="Cheminée von Chäli Ofendesign"
+            class="gallery-image"
+            width="800"
+            height="1067"
+            loading="lazy"
+          />
+          <a href="pages/cheminée.html" class="button1">
+            Mehr erfahren
+            <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z" /></svg>
           </a>
         </div>
         <div class="products dark-section">
           <h3>Kleinspeicheröfen</h3>
-          <div class="divider"></div>
           <img
-            src="public/img/products/Kleinspeicherofen/20231027_164326.jpg"
+            src="public/img/web/kleinspeicherofen-02-800.webp"
+            data-full="public/img/web/kleinspeicherofen-02.webp"
             alt="Kleinspeicherofen von Chäli Ofendesign"
             class="gallery-image"
-           
+            width="800"
+            height="1267"
+            loading="lazy"
           />
-          <a href="pages/kleinspeicherofen.html">
-            <button class="button1">
-              Mehr erfahren
-              <span class="material-symbols-outlined"> arrow_outward </span>
-            </button>
+          <a href="pages/kleinspeicherofen.html" class="button1">
+            Mehr erfahren
+            <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z" /></svg>
           </a>
         </div>
         <div class="products light-section">
           <h3>Backöfen / Feuerstellen</h3>
-          <div class="divider"></div>
           <img
-            src="public/img/products/Backofen Feuerstelle/20181219_103521.jpg?v=20260501"
+            src="public/img/web/backofen-feuerstelle-03-800.webp"
+            data-full="public/img/web/backofen-feuerstelle-03.webp"
             alt="Backofen und Feuerstelle von Chäli Ofendesign"
             class="gallery-image"
-           
+            width="800"
+            height="1067"
+            loading="lazy"
           />
-          <a href="pages/backofen-feuerstelle.html">
-            <button class="button1">
-              Mehr erfahren
-              <span class="material-symbols-outlined"> arrow_outward </span>
-            </button>
+          <a href="pages/backofen-feuerstelle.html" class="button1">
+            Mehr erfahren
+            <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z" /></svg>
           </a>
         </div>
         <div class="products dark-section product-centered-desktop">
           <h3>Kochherd / Speicherherd</h3>
-          <div class="divider"></div>
           <img
-            src="public/img/products/Holzkochherd  Speicherherd/20230727_132004.jpg"
+            src="public/img/web/kochherd-04-800.webp"
+            data-full="public/img/web/kochherd-04.webp"
             alt="Kochherd und Speicherherd von Chäli Ofendesign"
             class="gallery-image"
-           
+            width="800"
+            height="1067"
+            loading="lazy"
           />
-          <a href="pages/kochherd-speicherherd.html">
-            <button class="button1">
-              Mehr erfahren
-              <span class="material-symbols-outlined"> arrow_outward </span>
-            </button>
+          <a href="pages/kochherd-speicherherd.html" class="button1">
+            Mehr erfahren
+            <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z" /></svg>
           </a>
         </div>
       </div>
@@ -229,8 +242,14 @@
       <div class="überMich-content">
         <h2>Über mich</h2>
         <div class="divider"></div>
-        <img src="public/img/Image.jpeg" alt="Nächfeld - Gründer und Hafner von Chäli Ofendesign" class="about-product-image" />
-        <div class="divider"></div>
+        <img
+          src="public/img/web/ueber-mich-800.webp"
+          alt="Reto Kälin, Hafner und Gründer von Chäli Ofendesign"
+          class="about-product-image"
+          width="800"
+          height="600"
+          loading="lazy"
+        />
         <p>
           In meinen Jugendjahren war der Entscheid eine Lehre als Maurer EFZ zu
           machen schon immer klar. Gedanken, was für einen Beruf man sonst noch
@@ -240,7 +259,7 @@
           für eine Zusatzlehre als Hafner/Ofenbauer EFZ. Diese zusätzliche
           Ausbildung war dann wegweisend für meinen zukünftigen beruflichen
           Werdegang. Im Jahr 1998 gründete ich zusammen mit meinem Vater die
-          Firma chäli ofendesign Hafner- und Maurerwerkstatt Gmbh. Die
+          Firma chäli ofendesign Hafner- und Maurerwerkstatt GmbH. Die
           Vielfältigkeit, die der Hafnerberuf mit sich bringt, gibt mir bis
           heute die Möglichkeit, meine handwerklichen Fähigkeiten auszuleben.
           Daher ist es nicht verwunderlich, dass mir der traditionelle Ofenbau
@@ -254,7 +273,6 @@
       <div class="beratung-content">
         <h2>Beratung / Planung</h2>
         <div class="divider"></div>
-        <br>
         <p>
           Eine persönliche Beratung bei mir in der Ausstellung in 8841 Gross oder bei Ihnen zu Hause ist mir sehr wichtig. Sie ist die entscheidende Grundlage für eine erfolgreiche Planung und Ausführung der Hafnerarbeit.
         </p>
@@ -267,25 +285,34 @@
         <p>
           Als Ein-Mann-Betrieb habe ich den Komfort, von der Beratung über die Planung bis zur Vollendung der Arbeiten immer der gleiche Ansprechpartner für Sie zu sein.
         </p>
-        <div class="divider"></div>
-        <a href="Hompage%20Dominik/Beratung/Plan%20Perspektive.pdf" target="_blank" rel="noopener noreferrer">
-        </a>
       </div>
       <div class="beratung-gallery">
         <img
-          src="public/img/beratung1.jpg"
-          alt="Planung und Ausführung von Chäli Ofendesign"
-         
+          src="public/img/web/beratung-01-800.webp"
+          srcset="public/img/web/beratung-01-800.webp 800w, public/img/web/beratung-01.webp 1600w"
+          sizes="(min-width: 1024px) 680px, 62vw"
+          alt="Von Hand gezeichneter perspektivischer Plan eines Speicherofens mit Sitzbank"
+          width="800"
+          height="560"
+          loading="lazy"
         />
         <img
-          src="public/img/beratung2.jpg?v=20260501-iosfix"
-          alt="Beratung bei Chäli Ofendesign"
-         
+          src="public/img/web/beratung-02-800.webp"
+          srcset="public/img/web/beratung-02-800.webp 800w, public/img/web/beratung-02.webp 1200w"
+          sizes="(min-width: 1024px) 680px, 62vw"
+          alt="Fertig gebauter, weisser Speicherofen mit Sitzbank und Holzfach"
+          width="800"
+          height="1067"
+          loading="lazy"
         />
         <img
-          src="public/img/beratung3.jpg"
-          alt="Perspektivenplanung für Ofenbauprojekt"
-         
+          src="public/img/web/beratung-03-800.webp"
+          srcset="public/img/web/beratung-03-800.webp 800w, public/img/web/beratung-03.webp 1600w"
+          sizes="(min-width: 1024px) 680px, 62vw"
+          alt="Technische Kachelofenberechnung für einen Speicherofen"
+          width="800"
+          height="719"
+          loading="lazy"
         />
       </div>
     </section>
@@ -301,7 +328,6 @@
       und das fertige Ergebnis nach der Umsetzung.
     </p>
 
-    <div class="divider"></div>
   </div>
 
   <div class="vorher-nachher-grid">
@@ -310,24 +336,29 @@
       <h3>Projekt 1</h3>
 
       <div class="vorher-nachher-images">
-        <div class="divider"></div>
 
         <figure>
           <img
-            src="public/img/vorher1.png"
-            alt="Projekt Laburg vor dem Umbau"
+            src="public/img/web/projekt-1-vorher-800.webp"
+            data-full="public/img/web/projekt-1-vorher.webp"
+            alt="Projekt 1 vor dem Umbau"
             class="gallery-image"
-           
+            width="800"
+            height="1067"
+            loading="lazy"
           />
           <figcaption>vorher</figcaption>
         </figure>
 
         <figure>
           <img
-            src="public/img/nachher1.png"
-            alt="Projekt Laburg nach dem Umbau"
+            src="public/img/web/projekt-1-nachher-800.webp"
+            data-full="public/img/web/projekt-1-nachher.webp"
+            alt="Projekt 1 nach dem Umbau"
             class="gallery-image"
-           
+            width="800"
+            height="1067"
+            loading="lazy"
           />
           <figcaption>nachher</figcaption>
         </figure>
@@ -338,24 +369,29 @@
       <h3>Projekt 2</h3>
 
       <div class="vorher-nachher-images">
-        <div class="divider"></div>
 
         <figure>
           <img
-            src="public/img/vorher2.png"
-            alt="Projekt Wädi vor dem Umbau"
+            src="public/img/web/projekt-2-vorher-800.webp"
+            data-full="public/img/web/projekt-2-vorher.webp"
+            alt="Projekt 2 vor dem Umbau"
             class="gallery-image"
-           
+            width="800"
+            height="1067"
+            loading="lazy"
           />
           <figcaption>vorher</figcaption>
         </figure>
 
         <figure>
           <img
-            src="public/img/nacher2.png"
-            alt="Projekt Wädi nach dem Umbau"
+            src="public/img/web/projekt-2-nachher-800.webp"
+            data-full="public/img/web/projekt-2-nachher.webp"
+            alt="Projekt 2 nach dem Umbau"
             class="gallery-image"
-           
+            width="800"
+            height="1202"
+            loading="lazy"
           />
           <figcaption>nachher</figcaption>
         </figure>
@@ -366,24 +402,29 @@
       <h3>Projekt 3</h3>
 
       <div class="vorher-nachher-images">
-        <div class="divider"></div>
 
         <figure>
           <img
-            src="public/img/vorher3.png"
-            alt="Projekt Ochsner-Fässler vor dem Umbau"
+            src="public/img/web/projekt-3-vorher-800.webp"
+            data-full="public/img/web/projekt-3-vorher.webp"
+            alt="Projekt 3 vor dem Umbau"
             class="gallery-image"
-           
+            width="800"
+            height="600"
+            loading="lazy"
           />
           <figcaption>vorher</figcaption>
         </figure>
 
         <figure>
           <img
-            src="public/img/nacher3.png"
-            alt="Projekt Ochsner-Fässler nach dem Umbau"
+            src="public/img/web/projekt-3-nachher-800.webp"
+            data-full="public/img/web/projekt-3-nachher.webp"
+            alt="Projekt 3 nach dem Umbau"
             class="gallery-image"
-           
+            width="800"
+            height="621"
+            loading="lazy"
           />
           <figcaption>nachher</figcaption>
         </figure>
@@ -395,24 +436,29 @@
       <h3>Projekt 4</h3>
 
       <div class="vorher-nachher-images">
-        <div class="divider"></div>
 
         <figure>
           <img
-            src="public/img/vorher4.png"
+            src="public/img/web/projekt-4-vorher-800.webp"
+            data-full="public/img/web/projekt-4-vorher.webp"
             alt="Projekt 4 vor dem Umbau"
             class="gallery-image"
-           
+            width="800"
+            height="450"
+            loading="lazy"
           />
           <figcaption>vorher</figcaption>
         </figure>
 
         <figure>
           <img
-            src="public/img/nachher4.png"
+            src="public/img/web/projekt-4-nachher-800.webp"
+            data-full="public/img/web/projekt-4-nachher.webp"
             alt="Projekt 4 nach dem Umbau"
             class="gallery-image"
-           
+            width="800"
+            height="1067"
+            loading="lazy"
           />
           <figcaption>nachher</figcaption>
         </figure>
@@ -431,6 +477,7 @@
           <li>
             <svg
               xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
               height="24px"
               viewBox="0 -960 960 960"
               width="24px"
@@ -446,6 +493,7 @@
           <li>
             <svg
               xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
               height="24px"
               viewBox="0 -960 960 960"
               width="24px"
@@ -458,17 +506,12 @@
             <a href="tel:+41554221330">055 422 13 30</a>
           </li>
         </ul>
-        <div class="divider"></div>
-        <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10860.549489135328!2d8.773176577924497!3d47.11597922172616!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x479ab4b445b7755d%3A0x29454d56e471e87!2sGrosserstrasse%2042%2C%208841%20Gross%20SZ!5e0!3m2!1sde!2sch!4v1739622031325!5m2!1sde!2sch"
-          width="600"
-          height="450"
-          style="border: 0"
-          title="Standort von Chäli Ofendesign auf Google Maps"
-          allowfullscreen=""
-         
-          referrerpolicy="no-referrer-when-downgrade"
-        ></iframe>
+        <div class="map-consent" data-map-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10860.549489135328!2d8.773176577924497!3d47.11597922172616!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x479ab4b445b7755d%3A0x29454d56e471e87!2sGrosserstrasse%2042%2C%208841%20Gross%20SZ!5e0!3m2!1sde!2sch!4v1739622031325!5m2!1sde!2sch">
+          <p>
+            Beim Anzeigen der Karte werden Daten an Google übertragen.
+          </p>
+          <button type="button" class="button1 map-button">Karte anzeigen</button>
+        </div>
       </div>
     </section>
     <footer class="footer li-section">
@@ -532,7 +575,7 @@
         <p>&copy; 2026 Chäli Ofendesign. Alle Rechte vorbehalten.</p>
       </div>
     </footer>
-    <script src="js/script.js?v=20260501-iosfix8"></script>
+    <script src="js/script.js?v=20261212"></script>
     <script defer src="/_vercel/insights/script.js"></script>
     <script defer src="/_vercel/speed-insights/script.js"></script>
 </body>

@@ -3,23 +3,16 @@ const navMenu = document.querySelector(".nav-menu");
 const PENDING_HASH_KEY = "pendingHashTargetV2";
 
 if (hamburger) {
-  if (window.PointerEvent) {
-    hamburger.addEventListener("pointerup", (event) => {
-      if (event.pointerType === "mouse" && event.button !== 0) {
-        return;
-      }
-      event.preventDefault();
-      mobileMenu();
-    });
-  } else {
-    hamburger.addEventListener("click", mobileMenu);
-  }
+  hamburger.addEventListener("click", () => {
+    setMenuOpen(!hamburger.classList.contains("active"));
+  });
 }
 
-function mobileMenu() {
+function setMenuOpen(open) {
   if (hamburger && navMenu) {
-    hamburger.classList.toggle("active");
-    navMenu.classList.toggle("active");
+    hamburger.classList.toggle("active", open);
+    navMenu.classList.toggle("active", open);
+    hamburger.setAttribute("aria-expanded", String(open));
   }
 }
 
@@ -28,10 +21,7 @@ const navLink = document.querySelectorAll(".nav-link");
 navLink.forEach((n) => n.addEventListener("click", closeMenu));
 
 function closeMenu() {
-  if (hamburger && navMenu) {
-    hamburger.classList.remove("active");
-    navMenu.classList.remove("active");
-  }
+  setMenuOpen(false);
 }
 
 function normalizePath(pathname) {
@@ -156,70 +146,19 @@ function applyInitialHashNavigation() {
   }
 }
 
-function browserSupportsWebP() {
-  const canvas = document.createElement("canvas");
-  if (!canvas.getContext) return false;
-  return canvas.toDataURL("image/webp").indexOf("data:image/webp") === 0;
-}
-
-function toWebpPath(src) {
-  if (!src) return null;
-  if (!/\.(jpe?g|png)(\?.*)?$/i.test(src)) return null;
-  return src.replace(/\.(jpe?g|png)(\?.*)?$/i, ".webp$2");
-}
-
-function upgradeImagesToWebP() {
-  if (!browserSupportsWebP()) return;
-
-  const allImages = document.querySelectorAll("img:not(#lightboxImage)");
-
-  allImages.forEach((img) => {
-    const originalSrc = img.getAttribute("src");
-    const webpSrc = toWebpPath(originalSrc);
-
-    if (!originalSrc || !webpSrc || webpSrc === originalSrc) {
-      return;
-    }
-
-    const probe = new Image();
-    probe.onload = () => {
-      img.setAttribute("src", webpSrc);
-    };
-    probe.src = webpSrc;
+// ===== KARTE =====
+// Google Maps wird erst nach einem Klick geladen (Datenschutz).
+document.querySelectorAll(".map-consent").forEach((box) => {
+  box.querySelector(".map-button").addEventListener("click", () => {
+    const iframe = document.createElement("iframe");
+    iframe.src = box.dataset.mapSrc;
+    iframe.title = "Standort von Chäli Ofendesign auf Google Maps";
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = "no-referrer-when-downgrade";
+    box.replaceWith(iframe);
+    iframe.focus();
   });
-}
-
-function optimizeImageLoading() {
-  const allImages = document.querySelectorAll("img");
-  const currentPath = window.location.pathname;
-  const isHomePage = currentPath === "/" || /\/index\.html$/i.test(currentPath);
-
-  allImages.forEach((img, index) => {
-    if (!img.hasAttribute("decoding")) {
-      img.decoding = "async";
-    }
-
-    if (!isHomePage && !img.hasAttribute("loading") && index > 0) {
-      img.loading = "lazy";
-    }
-  });
-
-  const logoImage = document.querySelector(".nav-logo-img");
-  if (logoImage) {
-    logoImage.loading = "eager";
-    logoImage.fetchPriority = "high";
-  }
-
-  const mainVisual = document.querySelector(
-    ".home-image, .speicheröfen-kachelöfen-section img, .cheminée-section img, .kleinspeicherofen-section img, .backofen-feuerstelle-section img, .kochherd-speicherherd-section img",
-  );
-
-  if (mainVisual) {
-    mainVisual.loading = "eager";
-    mainVisual.fetchPriority = "high";
-    mainVisual.decoding = "async";
-  }
-}
+});
 
 // ===== LOADING BAR =====
 window.addEventListener("load", () => {
@@ -239,6 +178,7 @@ window.addEventListener("load", () => {
 // ===== LIGHTBOX GALERIE =====
 let currentImageIndex = 0;
 let galleryImages = [];
+let lastFocusedElement = null;
 
 const lightboxModal = document.getElementById("lightboxModal");
 const lightboxImage = document.getElementById("lightboxImage");
@@ -251,34 +191,54 @@ function initGallery() {
   galleryImages = Array.from(document.querySelectorAll(".gallery-image"));
 
   galleryImages.forEach((img, index) => {
+    img.tabIndex = 0;
+    img.setAttribute("role", "button");
     img.addEventListener("click", () => openLightbox(index));
+    img.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openLightbox(index);
+      }
+    });
   });
 }
 
+function showImage(index) {
+  currentImageIndex = (index + galleryImages.length) % galleryImages.length;
+  const img = galleryImages[currentImageIndex];
+  lightboxImage.src = img.dataset.full || img.src;
+  lightboxImage.alt = img.alt;
+}
+
 function openLightbox(index) {
-  currentImageIndex = index;
-  lightboxImage.src = galleryImages[index].src;
-  lightboxImage.alt = galleryImages[index].alt;
+  lastFocusedElement = document.activeElement;
+  showImage(index);
   lightboxModal.classList.add("active");
   document.body.style.overflow = "hidden";
+  lightboxClose.focus({ focusVisible: false });
 }
 
 function closeLightbox() {
   lightboxModal.classList.remove("active");
-  document.body.style.overflow = "auto";
+  document.body.style.overflow = "";
+  if (lastFocusedElement) lastFocusedElement.focus({ preventScroll: true });
 }
 
 function showPrevImage() {
-  currentImageIndex =
-    (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
-  lightboxImage.src = galleryImages[currentImageIndex].src;
-  lightboxImage.alt = galleryImages[currentImageIndex].alt;
+  showImage(currentImageIndex - 1);
 }
 
 function showNextImage() {
-  currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
-  lightboxImage.src = galleryImages[currentImageIndex].src;
-  lightboxImage.alt = galleryImages[currentImageIndex].alt;
+  showImage(currentImageIndex + 1);
+}
+
+// Tab-Taste bleibt innerhalb der geöffneten Lightbox
+function keepFocusInLightbox(event) {
+  const buttons = Array.from(lightboxModal.querySelectorAll("button"));
+  const current = buttons.indexOf(document.activeElement);
+  const step = event.shiftKey ? -1 : 1;
+  event.preventDefault();
+  buttons[(current + step + buttons.length) % buttons.length].focus();
 }
 
 // Lightbox Event Listeners
@@ -305,7 +265,13 @@ if (lightboxModal) {
 
 // Keyboard Navigation für Lightbox
 document.addEventListener("keydown", (e) => {
-  if (lightboxModal.classList.contains("active")) {
+  if (e.key === "Escape" && hamburger?.classList.contains("active")) {
+    closeMenu();
+    hamburger.focus();
+  }
+
+  if (lightboxModal?.classList.contains("active")) {
+    if (e.key === "Tab") keepFocusInLightbox(e);
     if (e.key === "ArrowLeft") showPrevImage();
     if (e.key === "ArrowRight") showNextImage();
     if (e.key === "Escape") closeLightbox();
@@ -314,8 +280,6 @@ document.addEventListener("keydown", (e) => {
 
 // Gallery initialisieren wenn DOM bereit ist
 document.addEventListener("DOMContentLoaded", () => {
-  upgradeImagesToWebP();
-  optimizeImageLoading();
   initGallery();
 });
 
