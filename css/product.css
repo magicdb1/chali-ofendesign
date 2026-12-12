@@ -595,3 +595,62 @@ h2 {
     gap: clamp(4rem, 6vw, 6rem);
   }
 }
+
+/* ===== WEITERE PRODUKTE ===== */
+
+.related-section {
+  padding: 1rem 1.2rem 3rem;
+}
+
+.related-section h2 {
+  text-align: center;
+  font-size: 1.6rem;
+}
+
+.related-products {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.related-product {
+  color: var(--textColor);
+  font-weight: 500;
+  text-align: center;
+}
+
+.related-product img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  margin-bottom: 0.6rem;
+  border-radius: 0.6rem;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.related-product:hover {
+  color: var(--orangeColor);
+}
+
+.related-product:hover img {
+  transform: scale(1.03);
+}
+
+@media only screen and (min-width: 1024px) {
+  .related-section {
+    padding: 1rem 2rem 5rem;
+  }
+
+  .related-section h2 {
+    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+  }
+
+  .related-products {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.6rem;
+  }
+}

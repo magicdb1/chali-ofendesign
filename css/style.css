@@ -118,7 +118,7 @@ p {
   transition: all 0.3s ease;
 }
 
-.products img:hover {
+.products:hover img {
   transform: translateY(-8px) scale(1.02);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
 }
@@ -710,6 +710,29 @@ body {
 .button1:hover {
   transform: translateY(-3px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* Ganze Produktkarte ist klickbar: der Link wird über die Karte gespannt.
+   Der Button darf dafür selbst nicht positioniert oder transformiert sein. */
+.products {
+  position: relative;
+}
+
+.products .button1,
+.products .button1:hover {
+  position: static;
+  overflow: visible;
+  transform: none;
+}
+
+.products .button1::before {
+  display: none;
+}
+
+.products .button1::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 
 /* Link Animationen */
