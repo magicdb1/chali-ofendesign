@@ -2,5 +2,17 @@
   "version": 2,
   "builds": [
     { "src": "**/*", "use": "@vercel/static" }
+  ],
+  "redirects": [
+    {
+      "source": "/pages/chemin([^e/][^/]*)\\.html",
+      "destination": "/pages/cheminee.html",
+      "permanent": true
+    },
+    {
+      "source": "/pages/speicher([^o/][^/]*)\\.html",
+      "destination": "/pages/speicheroefen-kacheloefen.html",
+      "permanent": true
+    }
   ]
 }
