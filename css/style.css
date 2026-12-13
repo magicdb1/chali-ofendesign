@@ -237,7 +237,6 @@ p {
   width: 100%;
   margin: 0 auto;
   height: auto;
-  aspect-ratio: auto;
   border-radius: 0.6rem;
   object-fit: initial;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
@@ -353,7 +352,6 @@ p {
 .vorher-nachher-images img {
   width: 100%;
   border-radius: 0.5rem;
-  aspect-ratio: auto;
   object-fit: contain;
   box-shadow: none;
 }
@@ -370,7 +368,6 @@ p {
   width: 100%;
   max-width: 75%;
   height: auto;
-  aspect-ratio: auto;
   object-fit: initial;
   border-radius: 0.4rem;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);

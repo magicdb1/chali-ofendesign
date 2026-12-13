@@ -128,6 +128,14 @@ function scrollToCurrentHash() {
   scrollToHash(window.location.hash);
 }
 
+// Sobald jemand selbst scrollt oder tippt, wird nicht mehr nachkorrigiert
+let userInteracted = false;
+["touchstart", "wheel", "keydown", "mousedown"].forEach((type) => {
+  window.addEventListener(type, () => (userInteracted = true), {
+    passive: true,
+  });
+});
+
 function applyInitialHashNavigation() {
   const pending = consumePendingHashTarget();
   const currentPath = normalizePath(window.location.pathname);
@@ -136,13 +144,11 @@ function applyInitialHashNavigation() {
     const newUrl = `${window.location.pathname}${window.location.search}${pending.hash}`;
     window.history.replaceState(null, "", newUrl);
     scrollToHash(pending.hash);
-    window.setTimeout(() => scrollToHash(pending.hash), 450);
     return;
   }
 
   if (window.location.hash) {
     scrollToCurrentHash();
-    window.setTimeout(scrollToCurrentHash, 450);
   }
 }
 
@@ -285,11 +291,11 @@ document.addEventListener("keydown", (e) => {
 // Gallery initialisieren wenn DOM bereit ist
 document.addEventListener("DOMContentLoaded", () => {
   initGallery();
+  applyInitialHashNavigation();
 });
 
 window.addEventListener("load", () => {
-  applyInitialHashNavigation();
-  if (window.location.hash) {
+  if (window.location.hash && !userInteracted) {
     scrollToCurrentHash();
   }
 });
