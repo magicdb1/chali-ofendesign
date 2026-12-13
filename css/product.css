@@ -43,8 +43,8 @@ a {
 .kochherd-speicherherd-content p {
   color: var(--whiteColor);
   text-align: left;
-  max-width: 16rem;
-  font-size: 0.8rem;
+  max-width: 36rem;
+  font-size: 1.0625rem;
   margin: 0 auto;
   line-height: 1.6;
   padding: 0;
@@ -56,13 +56,13 @@ a {
 .kleinspeicherofen-section li {
   text-align: left;
   width: 100%;
-  max-width: 16rem;
+  max-width: 36rem;
   margin: 0 auto;
 }
 
 .kleinspeicherofen-content {
   width: 100%;
-  max-width: 16rem;
+  max-width: 36rem;
   margin: 0 auto;
   text-align: left;
 }
@@ -73,14 +73,14 @@ a {
 
 .kleinspeicherofen-data {
   width: 100%;
-  max-width: 16rem;
+  max-width: 36rem;
   margin: 1.6rem auto 0;
 }
 
 .kleinspeicherofen-data h3 {
   color: var(--whiteColor);
   text-align: left;
-  font-size: 1rem;
+  font-size: 1.25rem;
   margin-bottom: 1rem;
 }
 
@@ -100,7 +100,7 @@ a {
   width: 100%;
   max-width: 100%;
   margin: 0;
-  font-size: 0.9rem;
+  font-size: 1.0625rem;
   line-height: 1.6;
 }
 
@@ -269,14 +269,12 @@ h2 {
   }
 
   .lightbox-close {
-    top: 20px;
-    right: 20px;
+    right: 8px;
     font-size: 30px;
   }
 
   .lightbox-image {
     max-width: 95%;
-    max-height: 80vh;
   }
 
   .lightbox-nav {
@@ -311,17 +309,8 @@ h2 {
     gap: clamp(0.8rem, 1.5vw, 1.2rem);
   }
 
-  .nav-link {
-    font-size: clamp(0.75rem, 0.9vw, 0.85rem);
-  }
-
   .nav-logo-img {
     width: clamp(40px, 8vw, 45px);
-  }
-
-  .button1 {
-    padding: clamp(0.35rem, 0.5vw, 0.45rem) clamp(0.9rem, 1.5vw, 1rem);
-    font-size: clamp(0.72rem, 0.85vw, 0.78rem);
   }
 
   /* Product Section Header */
@@ -360,7 +349,7 @@ h2 {
   .backofen-feuerstelle-content p,
   .kochherd-speicherherd-content p {
     max-width: 100%;
-    font-size: clamp(0.88rem, 1vh, 1rem);
+    font-size: 1.0625rem;
     font-weight: 400;
     line-height: 1.8;
   }
@@ -411,17 +400,8 @@ h2 {
     gap: 0;
   }
 
-  .nav-link {
-    font-size: 0.8rem;
-  }
-
   .nav-logo-img {
     width: 50px;
-  }
-
-  .button1 {
-    padding: 0.48rem 1.2rem;
-    font-size: 0.8rem;
   }
 
   /* Product Section - Hero Layout */
@@ -473,7 +453,7 @@ h2 {
   .kochherd-speicherherd-section p {
     max-width: 100%;
     text-align: left;
-    font-size: clamp(0.95rem, 1.1vw, 1.1rem);
+    font-size: clamp(1rem, 1.1vw, 1.1rem);
     line-height: 1.9;
   }
 
@@ -496,11 +476,11 @@ h2 {
   }
 
   .kleinspeicherofen-data h3 {
-    font-size: clamp(1.1rem, 1.3vw, 1.3rem);
+    font-size: 1.3rem;
   }
 
   .kleinspeicherofen-data li {
-    font-size: clamp(0.98rem, 1.1vw, 1.1rem);
+    font-size: clamp(1rem, 1.1vw, 1.1rem);
     line-height: 1.9;
   }
 

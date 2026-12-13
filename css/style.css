@@ -51,6 +51,10 @@ html {
   margin-top: 6.8rem;
 }
 
+.home-content {
+  width: 100%;
+}
+
 .home-section h1 {
   font-size: 2.8em;
   color: var(--whiteColor);
@@ -61,8 +65,8 @@ html {
 }
 p {
   text-align: left;
-  max-width: 16rem;
-  font-size: 0.88rem;
+  max-width: min(100% - 2.5rem, 36rem);
+  font-size: 1.0625rem;
   margin: 0.8rem auto 2rem auto;
   color: var(--grayColor);
   line-height: 1.6;
@@ -185,6 +189,14 @@ p {
   text-align: left;
 }
 
+.about-text {
+  width: 100%;
+}
+
+.about-text p {
+  margin-bottom: 1rem;
+}
+
 .beratung-section {
   display: flex;
   flex-direction: column;
@@ -214,8 +226,7 @@ p {
 }
 
 .beratung-gallery {
-  width: 100%;
-  max-width: 36rem;
+  width: min(100% - 2.5rem, 36rem);
   display: grid;
   grid-template-columns: 1fr;
   gap: 1rem;
@@ -224,7 +235,6 @@ p {
 
 .beratung-gallery img {
   width: 100%;
-  max-width: 62%;
   margin: 0 auto;
   height: auto;
   aspect-ratio: auto;
@@ -253,7 +263,7 @@ p {
 }
 
 .vorher-nachher-content p {
-  max-width: clamp(16rem, 56vw, 24rem);
+  max-width: min(100% - 2.5rem, 28rem);
   text-align: center;
   margin: 0 auto;
   line-height: 1.75;
@@ -399,9 +409,12 @@ a {
   padding-top: var(--spacing-xl);
   padding-bottom: var(--spacing-xl);
   border-bottom: 1px solid rgba(0, 0, 0, 0.3);
-  max-width: 16rem;
   margin: 0 auto;
   width: 100%;
+}
+
+.column-item h3 {
+  font-size: 1.25rem;
 }
 
 .column-item p {
@@ -418,9 +431,21 @@ a {
   padding-bottom: var(--spacing-xl);
   border-bottom: none;
 }
-.column-grid {
+.impressum-content,
+.datenschutz-content {
   width: 100%;
-  max-width: 16rem;
+}
+
+.impressum-content h1,
+.impressum-content h2,
+.datenschutz-content h1,
+.datenschutz-content h2 {
+  padding: 0 1.25rem;
+  text-align: center;
+}
+
+.column-grid {
+  width: min(100% - 2.5rem, 36rem);
   display: grid;
   grid-template-columns: 1fr;
   padding: 0;
@@ -468,8 +493,8 @@ a {
   border-radius: 0.4rem;
 }
 
-/* Responsive Lightbox */
-@media only screen and (max-width: 900px) {
+/* Vorher/Nachher auf dem Handy (ab 700px zweispaltig, siehe unten) */
+@media only screen and (max-width: 699.98px) {
   .vorher-nachher-grid {
     gap: 1.2rem;
   }
@@ -538,16 +563,17 @@ a {
   .vorher-nachher-card.dark-section .vorher-nachher-images figcaption {
     color: var(--whiteColor);
   }
+}
 
+/* Responsive Lightbox */
+@media only screen and (max-width: 900px) {
   .lightbox-close {
-    top: 20px;
-    right: 20px;
+    right: 8px;
     font-size: 30px;
   }
 
   .lightbox-image {
     max-width: 95%;
-    max-height: 80vh;
   }
 
   .lightbox-nav {
@@ -746,7 +772,7 @@ body {
   position: absolute;
   width: 0;
   height: 2px;
-  bottom: -4px;
+  bottom: 8px;
   left: 50%;
   background-color: var(--orangeColor);
   transition: all 0.3s ease;
@@ -794,6 +820,160 @@ html {
     transition: none !important;
   }
 }
+/* ===== TABLET UND GRÖSSER: zweispaltige Produkte und Vergleiche ===== */
+@media (min-width: 700px) {
+  /* PRODUKTE */
+  .products-section {
+    padding: 7rem 2rem;
+  }
+
+  .products-content {
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.8rem;
+    max-width: 900px;
+  }
+
+  .products-content > .light-section:first-child {
+    grid-column: 1 / -1;
+    padding-bottom: 4rem;
+    background: transparent;
+  }
+
+  .products-content > .light-section:first-child p {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .products {
+    width: 100%;
+    max-width: 420px;
+    justify-self: center;
+    padding: 2.2rem 1.8rem;
+    border-radius: 0.4rem;
+    background: linear-gradient(135deg, var(--secondary--color-1), #3d2817);
+    color: var(--whiteColor);
+    justify-content: flex-start;
+    gap: 1.4rem;
+  }
+
+  .products h3 {
+    color: var(--whiteColor);
+    text-align: center;
+    margin: 0;
+    min-height: auto;
+  }
+
+  .products img {
+    width: 100%;
+    max-width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 0.5rem;
+  }
+
+  .products .button1,
+  .products.light-section .button1 {
+    color: var(--whiteColor);
+    border-color: var(--whiteColor);
+    margin: 1rem 0 0;
+  }
+
+  .products .button1:hover,
+  .products.light-section .button1:hover {
+    background-color: var(--whiteColor);
+    color: var(--secondary--color-1);
+  }
+
+  .product-centered-desktop {
+    grid-column: 1 / -1;
+    width: 420px;
+    max-width: 420px;
+    justify-self: center;
+  }
+
+  /* VORHER / NACHHER */
+  .vorher-nachher-section {
+    width: 100%;
+    max-width: none;
+    padding: 7rem 2rem;
+  }
+
+  .vorher-nachher-content {
+    margin-top: 0;
+  }
+
+  .vorher-nachher-grid {
+    width: min(100%, 780px);
+    max-width: 780px;
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+
+  .vorher-nachher-grid > .dark-section,
+  .vorher-nachher-grid > .light-section {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    display: block;
+    border-radius: 0.6rem;
+    background: linear-gradient(135deg, var(--secondary--color-1), #3d2817);
+  }
+
+  .vorher-nachher-card,
+  .vorher-nachher-card.light-section,
+  .vorher-nachher-card.dark-section {
+    width: 100%;
+    min-height: clamp(440px, 61vw, 620px);
+    background: transparent;
+    color: var(--whiteColor);
+    padding: clamp(2rem, 6.25vw, 4rem) clamp(1.5rem, 5.5vw, 3.5rem);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 0.6rem;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.18);
+  }
+
+  .vorher-nachher-card h3,
+  .vorher-nachher-card.light-section h3,
+  .vorher-nachher-card.dark-section h3 {
+    color: var(--whiteColor);
+    text-align: center;
+    font-size: 1.35rem;
+    margin-top: 0;
+    margin-bottom: 2rem;
+  }
+
+  .vorher-nachher-card figcaption,
+  .vorher-nachher-card.light-section figcaption,
+  .vorher-nachher-card.dark-section figcaption {
+    color: var(--whiteColor);
+    text-align: center;
+    font-size: 1rem;
+    margin-top: 0.6rem;
+  }
+
+  .vorher-nachher-images {
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(1.2rem, 4vw, 2.5rem);
+    align-items: start;
+  }
+
+  .vorher-nachher-images figure {
+    align-items: center;
+  }
+
+  .vorher-nachher-images img {
+    width: 100%;
+    max-width: 100%;
+    height: clamp(300px, 42vw, 420px);
+    object-fit: cover;
+    border-radius: 0.5rem;
+  }
+}
+
 /*
    DESKTOP LAYOUT FINAL CLEAN
     */
@@ -872,79 +1052,6 @@ html {
     object-fit: contain;
   }
 
-  /* PRODUKTE */
-  .products-section {
-    padding-top: 7rem;
-    padding-bottom: 7rem;
-  }
-
-  .products-content {
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.8rem;
-    max-width: 900px;
-  }
-
-  .products-content > .light-section:first-child {
-    grid-column: 1 / -1;
-    padding-bottom: 4rem;
-    background: transparent;
-  }
-
-  .products-content > .light-section:first-child p {
-    text-align: center;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .products {
-    width: 100%;
-    max-width: 420px;
-    justify-self: center;
-    padding: 2.2rem 1.8rem;
-    border-radius: 0.4rem;
-    background: linear-gradient(135deg, var(--secondary--color-1), #3d2817);
-    color: var(--whiteColor);
-    justify-content: flex-start;
-    gap: 1.4rem;
-  }
-
-  .products h3 {
-    color: var(--whiteColor);
-    text-align: center;
-    margin: 0;
-    min-height: auto;
-  }
-
-  .products img {
-    width: 100%;
-    max-width: 100%;
-    height: 280px;
-    object-fit: cover;
-    border-radius: 0.5rem;
-  }
-
-  .products .button1,
-  .products.light-section .button1 {
-    color: var(--whiteColor);
-    border-color: var(--whiteColor);
-    margin: 1rem 0 0;
-  }
-
-  .products .button1:hover,
-  .products.light-section .button1:hover {
-    background-color: var(--whiteColor);
-    color: var(--secondary--color-1);
-  }
-
-  .product-centered-desktop {
-    grid-column: 1 / -1;
-    width: 420px;
-    max-width: 420px;
-    justify-self: center;
-  }
-
   /* ÜBER MICH */
   .überMich-section {
     width: 100%;
@@ -981,7 +1088,7 @@ html {
 
   .überMich-content p {
     max-width: 560px;
-    margin: 0;
+    margin: 0 0 1rem;
     font-size: 1rem;
     line-height: 1.75;
   }
@@ -1044,84 +1151,6 @@ html {
     transform: scale(1.02);
   }
 
-  /* VORHER / NACHHER */
-  .vorher-nachher-section {
-    width: 100%;
-    max-width: none;
-    padding-top: 7rem;
-    padding-bottom: 7rem;
-  }
-
-  .vorher-nachher-content {
-    margin-top: 0;
-  }
-
-  .vorher-nachher-grid {
-    width: min(100%, 780px);
-    max-width: 780px;
-    grid-template-columns: 1fr;
-    gap: 4rem;
-  }
-
-  .vorher-nachher-grid > .dark-section,
-  .vorher-nachher-grid > .light-section {
-    width: 100%;
-    max-width: 100%;
-    margin: 0;
-    padding: 0;
-    display: block;
-    border-radius: 0.6rem;
-    background: linear-gradient(135deg, var(--secondary--color-1), #3d2817);
-  }
-
-  .vorher-nachher-card,
-  .vorher-nachher-card.light-section,
-  .vorher-nachher-card.dark-section {
-    width: 100%;
-    min-height: 620px;
-    background: transparent;
-    color: var(--whiteColor);
-    padding: 4rem 3.5rem;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 0.6rem;
-    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.18);
-  }
-
-  .vorher-nachher-card h3,
-  .vorher-nachher-card.light-section h3,
-  .vorher-nachher-card.dark-section h3 {
-    color: var(--whiteColor);
-    text-align: center;
-    font-size: 1.35rem;
-    margin-bottom: 2rem;
-  }
-
-  .vorher-nachher-card figcaption,
-  .vorher-nachher-card.light-section figcaption,
-  .vorher-nachher-card.dark-section figcaption {
-    color: var(--whiteColor);
-    text-align: center;
-    font-size: 1rem;
-    margin-top: 0.6rem;
-  }
-
-  .vorher-nachher-images {
-    grid-template-columns: 1fr 1fr;
-    gap: 2.5rem;
-    align-items: start;
-  }
-
-  .vorher-nachher-images figure {
-    align-items: center;
-  }
-
-  .vorher-nachher-images img {
-    width: 100%;
-    height: 420px;
-    object-fit: cover;
-    border-radius: 0.5rem;
-  }
-
   /* KONTAKT */
   .contact-section {
     width: 100%;
@@ -1175,6 +1204,10 @@ html {
     margin: 0 auto;
     grid-template-columns: 2fr 1fr 1fr 1fr;
     gap: 3rem;
+  }
+
+  .footer-company {
+    grid-column: auto;
   }
 
   .footer-column,

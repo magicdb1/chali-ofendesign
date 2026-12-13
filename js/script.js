@@ -177,27 +177,26 @@ window.addEventListener("load", () => {
 
 // ===== LIGHTBOX GALERIE =====
 let currentImageIndex = 0;
-let galleryImages = [];
+let galleryImages = []; // Bilder der gerade geöffneten Galerie
 let lastFocusedElement = null;
 
 const lightboxModal = document.getElementById("lightboxModal");
 const lightboxImage = document.getElementById("lightboxImage");
+const lightboxCaption = document.getElementById("lightboxCaption");
 const lightboxClose = document.querySelector(".lightbox-close");
 const lightboxPrev = document.getElementById("lightboxPrev");
 const lightboxNext = document.getElementById("lightboxNext");
 
-// Alle Gallery Images sammeln
+// Alle Gallery Images klickbar machen
 function initGallery() {
-  galleryImages = Array.from(document.querySelectorAll(".gallery-image"));
-
-  galleryImages.forEach((img, index) => {
+  document.querySelectorAll(".gallery-image").forEach((img) => {
     img.tabIndex = 0;
     img.setAttribute("role", "button");
-    img.addEventListener("click", () => openLightbox(index));
+    img.addEventListener("click", () => openLightbox(img));
     img.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
-        openLightbox(index);
+        openLightbox(img);
       }
     });
   });
@@ -208,12 +207,17 @@ function showImage(index) {
   const img = galleryImages[currentImageIndex];
   lightboxImage.src = img.dataset.full || img.src;
   lightboxImage.alt = img.alt;
+  lightboxCaption.textContent = img.dataset.caption || "";
 }
 
-function openLightbox(index) {
+// Geblättert wird nur innerhalb des Abschnitts, zu dem das Bild gehört
+function openLightbox(img) {
   lastFocusedElement = document.activeElement;
-  showImage(index);
+  galleryImages = Array.from(
+    img.closest("section").querySelectorAll(".gallery-image"),
+  );
   lightboxModal.classList.add("active");
+  showImage(galleryImages.indexOf(img));
   document.body.style.overflow = "hidden";
   lightboxClose.focus({ focusVisible: false });
 }
